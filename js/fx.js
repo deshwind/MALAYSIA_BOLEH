@@ -1,0 +1,94 @@
+'use strict';
+// Particles, tracers, skid marks, and the sounds of the world. Voices are in speech.js and music in radio.js.
+const FX = {
+  springs: [], N: 900, i: 0, tr: [], ti: 0,
+  init(scene) {
+    const n = this.N, g = new THREE.BufferGeometry(); this.P = new Float32Array(n * 3).fill(-99); this.C = new Float32Array(n * 4); this.S = new Float32Array(n); this.SD = new Float32Array(n).map(Math.random); this.L = Array.from({ length: n }, () => null);
+    g.setAttribute('position', new THREE.BufferAttribute(this.P, 3)); g.setAttribute('rgba', new THREE.BufferAttribute(this.C, 4)); g.setAttribute('size', new THREE.BufferAttribute(this.S, 1)); g.setAttribute('sd', new THREE.BufferAttribute(this.SD, 1));
+    const m = new THREE.ShaderMaterial({ uniforms: { map: { value: W.spot }, k: { value: 600 }, sunV: { value: new THREE.Vector3() }, sunC: U.sunC, hor: U.hor, top: U.top, t: U.time, dp: { value: null }, sf: { value: 0 }, px: { value: new THREE.Vector2(1, 1) }, night: U.night }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+      vertexShader: 'attribute vec4 rgba;attribute float size,sd;varying vec4 c;varying vec3 e;uniform float k;void main(){c=rgba;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=min(size*k/max(.1,-p.z),700.);e=vec3(sd,-p.z,size);if(size<=0.)gl_Position=vec4(2.,2.,2.,1.);}',
+      fragmentShader: NOISE + `uniform sampler2D map,dp;uniform vec3 sunV,sunC,hor,top;uniform vec2 px;uniform float t,sf,night;varying vec4 c;varying vec3 e;void main(){vec2 q=gl_PointCoord*2.-1.;float a=texture2D(map,gl_PointCoord).a;float g=step(1.,c.a);float al=g>.5?(c.a-1.):c.a;
+      // Smoke, steam and dust: a ragged puff that turns slowly, lit from the side the sun is on, and thinned where it meets a wall or the road.
+      float big=smoothstep(.22,.6,e.z);vec3 li=vec3(1.);if(g<.5){float an=e.x*6.283+t*(e.x-.5)*.7,cs=cos(an),sn=sin(an);vec2 r=mat2(cs,sn,-sn,cs)*q;float n=ns(r*1.7+e.x*37.)*.55+ns(r*4.1+e.x*91.+t*.12)*.3+ns(r*9.3+e.x*13.)*.15;a=mix(a,smoothstep(.02,.75,max(0.,1.-dot(q,q))*1.2-(1.-n)*.75)*.9,big);vec3 N=vec3(q.x,-q.y,sqrt(max(0.,1.-dot(q,q))));float s=dot(N,sunV)*.5+.5;li=sunC*(.25+.75*s*s)*.9*mix(1.,.7+.6*n,big)+sunC*pow(max(0.,-sunV.z),5.)*(1.1-.6*a)+hor*.5+top*.35+night*.045;
+        if(sf>.5){float d=texture2D(dp,gl_FragCoord.xy*px).r,z=520./(2600.-d*2599.8);a*=clamp((z-e.y)/max(e.z*.45,.05),0.,1.);}}gl_FragColor=vec4(c.rgb,1.);
+      #include <tonemapping_fragment>
+      #include <encodings_fragment>
+      vec3 k=g>.5?clamp(c.rgb*vec3(.62,.6,.6),0.,1.)*1.6:gl_FragColor.rgb*li;gl_FragColor=vec4(k*a*al,g>.5?a*al*.72:a*al);}` });
+    this.points = new THREE.Points(g, m); this.points.frustumCulled = false; this.points.renderOrder = 5; scene.add(this.points);
+    const tg = new THREE.BufferGeometry(); this.TP = new Float32Array(24 * 6); tg.setAttribute('position', new THREE.BufferAttribute(this.TP, 3)); this.tm = new THREE.LineSegments(tg, new THREE.LineBasicMaterial({ color: 0xffe2a0, transparent: true, opacity: .85, blending: THREE.AdditiveBlending })); this.tm.frustumCulled = false; scene.add(this.tm);
+    const sk = new THREE.BufferGeometry(); this.KP = new Float32Array(700 * 18); this.ki = 0; sk.setAttribute('position', new THREE.BufferAttribute(this.KP, 3)); this.skid = new THREE.Mesh(sk, new THREE.MeshBasicMaterial({ color: 0x0c0d10, transparent: true, opacity: .42, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 })); this.skid.frustumCulled = false; scene.add(this.skid);
+  },
+  // Exhaust from engines close by, and spray thrown up by tyres on a wet road.
+  fumes(dt) {
+    if (Game.state !== 'play' || (this.ft = (this.ft || 0) - dt) > 0) return; this.ft = .07; const c = Game.camera.position, cold = .35 + .65 * W.night, wet = Weather.wet; for (const v of vehicles) { if (v.dead || v.kind === 'heli' || v.kind === 'boat' || !(v.driver || v === Game.player.veh)) continue; const d = dist2(v.pos.x, v.pos.z, c.x, c.z); if (d > 42) continue; const s = Math.sin(v.yaw), e = Math.cos(v.yaw), L = v.spec.len / 2, w = v.spec.w * .32, sp = Math.abs(v.fwd || 0);
+      if (sp < 9 && Math.random() < .5) this.add(v.pos.x - s * L + e * w, v.pos.y + .32, v.pos.z - e * L - s * w, -s * .7 + rand(-.1, .1), rand(.15, .4), -e * .7 + rand(-.1, .1), rand(.7, 1.3), .14, .85, [.72, .72, .75], .24 * cold);
+      if (wet > .3 && sp > 5) for (const k of [-1, 1]) this.add(v.pos.x - s * L * .7 + e * w * k * 1.3, v.pos.y + .15, v.pos.z - e * L * .7 - s * w * k * 1.3, s * sp * .35 + rand(-.6, .6), rand(.6, 1.5), e * sp * .35 + rand(-.6, .6), rand(.4, .85), .35, 1.9, [.8, .84, .88], .3 * wet * Math.min(1, sp / 13)); }
+  },
+  // additive particles store alpha + 1
+  add(x, y, z, vx, vy, vz, life, s0, s1, c, a = .6, glow = false, g = 0) { const i = this.i; this.i = (i + 1) % this.N; this.L[i] = { x, y, z, vx, vy, vz, t: 0, life, s0, s1, c, a, glow, g }; },
+  smoke(x, y, z, k = 1, dark = .5) { const c = [dark * .5, dark * .5, dark * .52]; this.add(x + rand(-.3, .3), y, z + rand(-.3, .3), rand(-.5, .5), rand(1, 2.2), rand(-.5, .5), rand(1, 2.2), .7 * k, 3 * k, c, .34); },
+  fire(x, y, z, k = 1) { this.add(x + rand(-.5, .5) * k, y, z + rand(-.5, .5) * k, rand(-.4, .4), rand(1.4, 3), rand(-.4, .4), rand(.3, .7), 1.5 * k, .3 * k, [2.2, .75, .14], .8, true); },
+  spark(x, y, z, n = 6, sp = 5) { for (let k = 0; k < n; k++) this.add(x, y, z, rand(-sp, sp), rand(0, sp), rand(-sp, sp), rand(.15, .45), .16, .05, [3, 1.9, .7], 1, true, 14); },
+  dust(x, y, z, c = [.5, .43, .32], s = 1) { this.add(x, y + .2, z, rand(-1, 1), rand(.3, 1.1), rand(-1, 1), rand(.4, .9), .5 * s, 2 * s, c, .25); },
+  splash(x, z, n = 8) { for (let k = 0; k < n; k++) this.add(x, .1, z, rand(-3, 3), rand(2, 6), rand(-3, 3), rand(.4, .9), .5, 1.1, [.75, .9, .95], .5, false, 10); },
+  boom(x, y, z) { for (let k = 0; k < 46; k++) { const a = rand(TAU), s = rand(2, 13); this.add(x, y + .6, z, Math.cos(a) * s, rand(1, 11), Math.sin(a) * s, rand(.35, .9), rand(2, 4.5), .6, [2.6, .9, .18], .9, true, 5); } for (let k = 0; k < 26; k++) this.add(x + rand(-2, 2), y + rand(0, 3), z + rand(-2, 2), rand(-2, 2), rand(1.5, 5), rand(-2, 2), rand(1.6, 3.6), 2.4, 7, [.09, .08, .08], .55); this.spark(x, y + 1, z, 30, 13); Game.shake = Math.max(Game.shake, clamp(1.4 - Game.focus.distanceTo(new THREE.Vector3(x, y, z)) / 60, 0, 1.2)); Sound.boom(x, z); },
+  tracer(a, b) { const i = this.ti; this.ti = (i + 1) % 24; this.TP.set([a.x, a.y, a.z, b.x, b.y, b.z], i * 6); this.tr[i] = .05; this.tm.geometry.attributes.position.needsUpdate = true; },
+  mark(a, b, w) { const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz); if (l < .05 || l > 4) return; const nx = -dz / l * w, nz = dx / l * w, y0 = a.y + .05, y1 = b.y + .05; this.KP.set([a.x - nx, y0, a.z - nz, a.x + nx, y0, a.z + nz, b.x + nx, y1, b.z + nz, a.x - nx, y0, a.z - nz, b.x + nx, y1, b.z + nz, b.x - nx, y1, b.z - nz], this.ki * 18); this.ki = (this.ki + 1) % 700; this.skid.geometry.attributes.position.needsUpdate = true; },
+  update(dt) {
+    { const u = this.points.material.uniforms, C = GFX.copy; u.sunV.value.copy(U.sun.value).transformDirection(Game.camera.matrixWorldInverse); u.sf.value = C && C.depthTexture ? 1 : 0; u.dp.value = C ? C.depthTexture : null; u.px.value.set(1 / GFX.w, 1 / GFX.h); u.k.value = GFX.h * .8; this.fumes(dt); }
+    for (let i = 0; i < this.N; i++) { const p = this.L[i]; if (!p) continue; p.t += dt; if (p.t >= p.life) { this.L[i] = null; this.S[i] = 0; this.C[i * 4 + 3] = 0; continue; } p.vy -= p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; const u = p.t / p.life; this.P[i * 3] = p.x; this.P[i * 3 + 1] = p.y; this.P[i * 3 + 2] = p.z; this.S[i] = lerp(p.s0, p.s1, u); const a = p.a * (1 - u); this.C[i * 4] = p.c[0]; this.C[i * 4 + 1] = p.c[1]; this.C[i * 4 + 2] = p.c[2]; this.C[i * 4 + 3] = p.glow ? 1 + Math.min(a, .99) : Math.min(a, .99); }
+    const A = this.points.geometry.attributes; A.position.needsUpdate = A.rgba.needsUpdate = A.size.needsUpdate = true;
+    for (let i = 0; i < 24; i++) if (this.tr[i] > 0 && (this.tr[i] -= dt) <= 0) { this.TP.fill(0, i * 6, i * 6 + 6); this.tm.geometry.attributes.position.needsUpdate = true; }
+    for (const [x, y, z] of W.founts || []) if (Math.abs(x - Game.focus.x) < 45 && Math.abs(z - Game.focus.z) < 45) for (let k = Math.random() < dt * 60 ? 2 : 0; k--;) { const a = rand(TAU), r = k ? 1.97 : 1.05, h = k ? .64 : 2.1; this.add(x + Math.cos(a) * r, y + h, z + Math.sin(a) * r, Math.cos(a) * rand(.5), rand(.5, 1.5), Math.sin(a) * rand(.5), .35, .05, .16, [.8, .9, .92], .4, false, 7); }
+    for (let i = this.springs.length - 1; i >= 0; i--) { const s = this.springs[i]; s.t -= dt; if (s.t < 0) { this.springs.splice(i, 1); continue; } if (dist2(s.x, s.z, Game.focus.x, Game.focus.z) > 90) continue; const f = Math.min(1, s.t / 3), W3 = [.82, .9, .93]; for (let k = 0; k < 2; k++) this.add(s.x + rand(-.06, .06), s.y + .35, s.z + rand(-.06, .06), rand(-.5, .5), rand(8.5, 10.5) * f, rand(-.5, .5), rand(.8, 1.15), .28, 1.1, W3, .42, false, 13); const a = rand(TAU), q = rand(.6, 2.2); this.add(s.x + Math.cos(a) * .3, s.y + rand(2, 3.4) * f, s.z + Math.sin(a) * .3, Math.cos(a) * q, rand(-.5, 1.5), Math.sin(a) * q, rand(.6, .95), .1, .34, W3, .5, false, 11); if (Math.random() < .35) this.add(s.x + rand(-.9, .9), s.y + rand(.1, 2.6) * f, s.z + rand(-.9, .9), rand(-.4, .8), rand(-.3, .4), rand(-.4, .4), 1.5, .8, 2.6, W3, .09); if (Math.random() < .3) { const b = rand(TAU), d = rand(.4, 2.1); this.add(s.x + Math.cos(b) * d, s.y + .04, s.z + Math.sin(b) * d, 0, .8, 0, .22, .06, .3, W3, .4); } if (this.hs !== 1 && Sound.ctx) { this.hs = 1; setTimeout(() => this.hs = 0, 300); Sound.hiss(2600, .5, .16 * Sound.at(s.x, s.z), 'bandpass'); } }
+    if (W.smoke && Math.random() < dt * 4 && dist2(W.smoke[0], W.smoke[2], Game.focus.x, Game.focus.z) < 260) { const s = W.smoke; this.add(s[0], s[1], s[2], 1.2, 1.6, .5, 6, 2, 9, [.6, .58, .56], .22); }
+  }
+};
+
+const Sound = {
+  ctx: null, vol: .7, station: 0,
+  start() {
+    if (this.ctx) { this.ctx.resume(); return; }
+    try {
+      const c = this.ctx = new (window.AudioContext || window.webkitAudioContext)(), G = (v, to) => { const g = c.createGain(); g.gain.value = v; g.connect(to); return g; };
+      const lim = c.createDynamicsCompressor(); lim.connect(c.destination); this.master = G(this.vol, lim); this.sfx = G(.8, this.master);
+      const n = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.noise = n;
+      const loop = (type, f, q) => { const s = c.createBufferSource(); s.buffer = n; s.loop = true; const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; const g = G(0, this.sfx); s.connect(b); b.connect(g); s.start(); return { g: g.gain, f: b.frequency }; };
+      this.skid = loop('bandpass', 1500, 3); this.wind = loop('lowpass', 500, .5); this.sea = loop('lowpass', 420, .4); this.rain = loop('highpass', 2600, .3);
+      this.eg = G(0, this.sfx); const ef = this.ef = c.createBiquadFilter(); ef.type = 'lowpass'; ef.frequency.value = 600; ef.connect(this.eg); this.eo = [['sawtooth', 1], ['square', .5], ['sawtooth', 1.01]].map(([t, m]) => { const o = c.createOscillator(); o.type = t; o.frequency.value = 40; o.connect(ef); o.start(); return [o, m]; });
+      this.sg = G(0, this.sfx); this.so = c.createOscillator(); this.so.type = 'triangle'; this.so.connect(this.sg); this.so.start();
+    } catch (e) { this.ctx = null; }
+  },
+  setVol(v) { this.vol = v; if (this.ctx) this.master.gain.value = v; },
+  at(x, z) { return x === undefined ? 1 : clamp(1 - dist2(x, z, Game.focus.x, Game.focus.z) / 130, 0, 1) ** 1.6; },
+  tone(f0, f1, t, v, type = 'sine', when = 0, to) { if (!this.ctx || v < .004) return; const c = this.ctx, T = when || c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, T); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), T + t); g.gain.setValueAtTime(v, T); g.gain.exponentialRampToValueAtTime(.001, T + t); o.connect(g); g.connect(to || this.sfx); o.start(T); o.stop(T + t + .02); },
+  hiss(f, t, v, type = 'lowpass', when = 0, to, q = .8) { if (!this.ctx || v < .004) return; const c = this.ctx, T = when || c.currentTime, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f, T); if (type === 'lowpass') b.frequency.exponentialRampToValueAtTime(Math.max(60, f * .15), T + t); g.gain.setValueAtTime(v, T); g.gain.exponentialRampToValueAtTime(.001, T + t); s.connect(b); b.connect(g); g.connect(to || this.sfx); s.start(T, Math.random()); s.stop(T + t + .02); },
+  shot(k, x, z) { const v = this.at(x, z); if (k === 9) { this.hiss(2300, .07, .2 * v); this.tone(260, 90, .05, .12 * v, 'triangle'); return; } if (k === 8 || k === 6) { this.hiss(k === 8 ? 2100 : 3000, k === 8 ? .55 : .3, .7 * v); this.tone(130, 34, .2, .7 * v, 'triangle'); return; } this.hiss(k === 4 ? 2600 : 5200, k === 4 ? .34 : .16, .6 * v); this.tone(170, 45, .12, .5 * v, 'triangle'); },
+  // Thunder travels a kilometre in three seconds. Near strikes crack first, far ones only roll.
+  thunder(d) {
+    if (!this.ctx) return; const c = this.ctx, T = c.currentTime + d / 340, v = clamp(1.2 - d / 1250, .22, 1) * (Venue.cam > .5 || Game.player.veh ? .5 : .95), s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; s.loop = true; b.type = 'lowpass'; b.frequency.setValueAtTime(lerp(1500, 260, clamp(d / 900, 0, 1)), T); b.frequency.exponentialRampToValueAtTime(75, T + 4.5);
+    g.gain.setValueAtTime(0, T); let t = T + .04, k = v; g.gain.linearRampToValueAtTime(k, t); for (let i = 0; i < 9; i++) { t += rand(.18, .6); k = v * rand(.2, .85) * (1 - i / 10); g.gain.linearRampToValueAtTime(k, t); } g.gain.linearRampToValueAtTime(0, t + 1.4); s.connect(b); b.connect(g); g.connect(this.sfx); s.start(T, Math.random()); s.stop(t + 1.5); if (d < 560) { this.hiss(5200, .2, .5 * v, 'highpass', T); this.hiss(2600, .5, .5 * v, 'lowpass', T + .05); }
+  },
+  boom(x, z) { const v = Math.max(.12, this.at(x, z)); this.hiss(1100, 1.5, 1 * v); this.tone(90, 24, .9, .9 * v); },
+  crash(k, x, z) { const v = clamp(k, 0, 1) * this.at(x, z); this.hiss(3200, .22, .7 * v); this.tone(130, 40, .16, .5 * v, 'square'); this.hiss(4200, .1, .3 * v, 'bandpass'); },
+  thud(x, z) { const v = this.at(x, z); this.tone(120, 45, .13, .6 * v); this.hiss(800, .08, .4 * v); },
+  horn(x, z, f = 392) { const v = .13 * this.at(x, z); this.tone(f, f, .38, v, 'square'); this.tone(f * 1.26, f * 1.26, .38, v, 'square'); },
+  ui(f = 660) { this.tone(f, f * 1.5, .1, .14, 'triangle'); }, cash() { [880, 1175, 1568].forEach((f, i) => this.ctx && this.tone(f, f, .16, .13, 'triangle', this.ctx.currentTime + i * .07)); },
+  // A footfall: the knock of the heel, then the scrape of the sole, coloured by what is underfoot.
+  foot(p, s) {
+    if (!this.ctx) return; const me = p.role === 'player', c = Game.camera.position, d = Math.hypot(p.pos.x - c.x, p.pos.y - c.y, p.pos.z - c.z); if (d > (me ? 9 : 7)) return; const v = (me ? 1 : .55) * clamp(1.25 - d / 9, 0, 1) * lerp(.35, 1, clamp(s / 6, 0, 1)), k = this.under(p.pos), r = rand(.9, 1.12), T = this.ctx.currentTime + .005;
+    if (k === 'grass') { this.hiss(900 * r, .1, .16 * v, 'bandpass', T); this.hiss(3800 * r, .07, .05 * v, 'bandpass', T + .02); } else if (k === 'sand') this.hiss(1500 * r, .13, .15 * v, 'bandpass', T); else if (k === 'wood') { this.tone(190 * r, 82, .09, .26 * v, 'triangle', T); this.hiss(1300 * r, .05, .1 * v, 'bandpass', T); }
+    else { const room = Venue.cam > .5; this.tone(150 * r, 60, .045, .2 * v, 'triangle', T); this.hiss((room ? 3400 : 2300) * r, .035, .13 * v, 'bandpass', T, 0, 1.2); this.hiss(1500 * r, .075, .055 * v, 'bandpass', T + .03); if (!room && Weather.wet > .35) this.hiss(5200 * r, .13, .09 * v * Weather.wet, 'bandpass', T + .01); if (room) this.hiss(2600 * r, .16, .022 * v, 'bandpass', T + .05); }
+  },
+  under(p) { if (Venue.at(p) || Hall.at(p)) return 'tile'; const h = terrainH(p.x, p.z); if (p.y > h + .5 && p.y < 4 && h < 1) return 'wood'; if (Math.abs(p.y - h) < .12) { const k = kindAt(p.x, p.z); return k === 2 || k === 3 || k === 7 ? 'grass' : 'stone'; } return 'stone'; },
+  jingle(ok) { if (!this.ctx) return; (ok ? [0, 4, 7, 11, 14] : [7, 3, 0, -5]).forEach((n, i) => { const f = 330 * 2 ** (n / 12), T = this.ctx.currentTime + i * .13; this.tone(f, f, .5, .16, 'triangle', T); this.tone(f / 2, f / 2, .5, .1, 'sawtooth', T); }); },
+  frame(dt) {
+    const c = this.ctx; if (!c) return; Speech.frame(dt); const T = c.currentTime, v = Game.player.veh, S = (p, x, k = .08) => p.setTargetAtTime(x, T, k), live = Game.state === 'play';
+    if (v && live && !v.dead) { const s = Math.abs(v.fwd), g = v.kind === 'heli' ? 1 : (s % 13) / 13, rpm = v.kind === 'heli' ? 26 + v.rotor * 22 : v.kind === 'boat' ? 44 + s * 3 : (v.kind === 'bike' ? 62 : 38) + g * 58 + Math.min(s, 13) * 1.4 + Math.abs(v.in.t) * 14; this.eo.forEach(([o, m]) => S(o.frequency, rpm * m, .05)); S(this.eg.gain, .1 + Math.abs(v.in.t) * .07); S(this.ef.frequency, 260 + rpm * 7 + Math.abs(v.in.t) * 700); S(this.skid.g, clamp((v.slip - 3) / 14, 0, .35), .04); S(this.wind.g, clamp(s / 160, 0, .3)); }
+    else { S(this.eg.gain, 0); S(this.skid.g, 0); S(this.wind.g, .015); }
+    S(this.rain.g, live ? Weather.rain * (1 + Weather.gale * .7) * (Venue.cam > .5 || Game.player.veh ? .035 : .085) : 0, .8);
+    S(this.sea.g, live ? .13 * clamp(1 - Math.min(...[0, 40, 90].map(d => [[d, 0], [-d, 0], [0, d], [0, -d]].some(([a, b]) => terrainH(Game.focus.x + a, Game.focus.z + b) < 0) ? d : 160)) / 110, .06, 1) * (.8 + .3 * Math.sin(T * .7)) : .05, .4);
+    let sd = 1e9; for (const u of vehicles) if (u.siren && !u.dead) sd = Math.min(sd, dist2(u.pos.x, u.pos.z, Game.focus.x, Game.focus.z)); S(this.sg.gain, live ? .1 * clamp(1 - sd / 170, 0, 1) : 0); this.so.frequency.setTargetAtTime(T % .9 < .45 ? 620 : 830, T, .05);
+    Radio.frame(dt);
+  }
+};
