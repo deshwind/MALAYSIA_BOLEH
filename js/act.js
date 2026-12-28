@@ -16,7 +16,7 @@ off(k){const m=this.M.get(k);if(!m)return;for(const q of[m.a,m.b]){q.parent&&q.p
 update(){for(const m of this.M.values()){const s=m.r*(1+.05*sin(Game.t*4));m.a.position.set(m.x,m.y,m.z);m.a.scale.set(s,1,s);m.b.position.set(m.x,m.y+2.5+.22*sin(Game.t*3.4),m.z);m.b.rotation.y=Game.t*1.8;m.b.scale.setScalar(.62+min(2.6,hypot(View.x-m.x,View.z-m.z)*.012))}}};
 // ---- one activity at a time
 const Act={now:null,
-go(a,...o){this.stop(1);this.now=a;a.begin(...o)},
+go(a,...o){this.stop();this.now=a;a.begin(...o)},
 stop(q){const a=this.now;if(!a)return;this.now=null;a.end&&a.end(q);UI.goal('');Nav.clear();Story.show();if(!q&&a.o&&a.o.quit)a.o.quit()},
 update(dt){if(this.now)this.now.update(dt)}};
 // ---- a page with pictures and buttons

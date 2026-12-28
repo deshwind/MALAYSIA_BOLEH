@@ -13,6 +13,8 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 - **Walk, drive or ride** a motorbike anywhere in the city. Traffic keeps left, and half of it is Perodoa and Protong.
 - **Buy or rent a car** at the two showrooms or on your phone. Pick a colour, then call it whenever you need it.
 - **Drive an ambulance or a fire engine,** and look out for the police: they patrol, and they give out fines.
+- **Pick a mission on the map.** Choose where to start, then jump there, follow the line or take a taxi. Finished story chapters can be played again.
+- **Swim** in the lake, the river and the pools, or wade through the fountains and drip all the way home.
 - **Fly.** Take a helicopter tour or fly it yourself, skydive over KLCC, or ride a hot-air balloon in the morning.
 - **Call a taxi** on your phone. Pick a place on the map, then enjoy the ride or skip it.
 - **Take the monorail or the LRT.** Look out of the window, or skip to your stop.
@@ -46,7 +48,7 @@ The game picks a picture quality that suits your computer. You can change it und
 | F | Get in or out of a car |
 | B | Call your motorbike |
 | C | Camera |
-| M | Map (scroll to zoom, T to send a taxi) |
+| M | Map and missions (scroll to zoom, T to send a taxi) |
 | K | Skip a journey |
 | V, R, H | Change view, radio, horn |
 | Space, Shift | Helicopter up and down |

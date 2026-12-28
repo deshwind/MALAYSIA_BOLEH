@@ -3,7 +3,7 @@
 const Deck={Y:5,fw:[],st:[],
 init(){this.walks();this.flys();this.lrt()},
 // before the streets are dressed: where the decks run, so that no tree, lamp or flag grows through them
-plan(){const d=City.d;this.fw=d.fw.map(f=>({P:new Path(dec(f[2])),h:f[1]?2.1:1.7,gl:!!f[1]||f[2][0]===1930})).filter(p=>p.P.L>5);const L=this.fly=d.fly.map(f=>({h:max(6.4,f[0]/10),n:f[1],hw:f[1]*1.75+.95,P:new Path(dec(f[3]))})).filter(f=>f.P.L>26),X=[d.o[0],d.o[1],d.o[2],d.o[3]],E=[];
+plan(){const d=City.d;this.fw=d.fw.map(f=>({P:new Path(dec(f[2])),h:f[1]?2.1:1.7,gl:!!f[1]||f[2][0]===1930})).filter(p=>p.P.L>5);const A=d.fly.map(f=>({h:max(6.4,f[0]/10),n:f[1],nm:f[2],hw:f[1]*1.75+.95,P:new Path(dec(f[3]))})).filter(f=>f.P.L>26),US=new Set();for(const e of d.edges)if(e[2]<=3){US.add(e[0]);US.add(e[1])}const nod=q=>d.nodes.some((n,i)=>abs(n[0]/10-q[0])<1.2&&abs(n[1]/10-q[1])<1.2&&US.has(i));for(const f of A)f.low=f.P.L<62&&nod(f.P.at(0))&&nod(f.P.at(f.P.L));this.fly=A;for(const f of A)if(f.low){f.bb=World.bb(f.P.P);f.x=[];f.h=.03;f.a=f.b={y:.03};f.Y=()=>.03}const L=A.filter(f=>!f.low),X=[d.o[0],d.o[1],d.o[2],d.o[3]],E=[];
 // a flyover goes over a footbridge, never through it
 for(const f of L){f.bb=World.bb(f.P.P);f.x=[];for(const o of this.fw)for(let s=0;s<o.P.L;s+=2){const q=o.P.at(s);if(!this.nr(f,q[0],q[1],6))continue;const[t,l]=f.P.near(q[0],q[1]);if(l<f.hw+o.h)f.x.push(t)}if(f.x.length)f.h=max(f.h,9.3)}
 L.forEach(f=>{for(const e of[0,1]){const q=f.P.at(e?f.P.L:0);let n=E.find(k=>hypot(k.x-q[0],k.z-q[1])<4);if(!n)E.push(n={x:q[0],z:q[1],h:[],f:[]});n.f.push(f);f[e?'b':'a']=n}});
@@ -12,7 +12,7 @@ for(let k=0;k<4;k++)for(const n of E){const G=n.f.concat(L.filter(o=>{if(o.a===n
 for(const f of L){const P=f.P;let r=min(75,P.L*.49);for(const t of f.x){if(f.a.y<1)r=min(r,max(30,t/.9));if(f.b.y<1)r=min(r,max(30,(P.L-t)/.9))}f.Y=s=>f.h+(f.a.y-f.h)*(1-smooth(0,r,s))+(f.b.y-f.h)*(1-smooth(0,r,P.L-s))}
 // ends that join another flyover half way take its height
 for(let k=0;k<3;k++)for(const n of E){if(n.h.length>1&&!n.j)continue;for(const o of L){if(o.a===n||o.b===n||!this.nr(o,n.x,n.z,6))continue;const[s,l]=o.P.near(n.x,n.z);if(l<o.hw+1&&s>3&&s<o.P.L-3){n.y=o.Y(s);n.j=1;break}}}
-const hit=(x,z,m)=>{let r=0;for(const o of L)if(this.nr(o,x,z,9)){const[s,l]=o.P.near(x,z);if(l<o.hw+m){r=1;if(o.Y(s)<3.2)return 2}}if(!r)for(const o of this.fw){const b=o.b||(o.b=World.bb(o.P.P));if(x>b[0]-6&&x<b[2]+6&&z>b[1]-6&&z<b[3]+6&&o.P.near(x,z)[1]<o.h+m*.7)r=1}return r};this.under=hit;
+const hit=(x,z,m)=>{let r=0;for(const o of A)if(this.nr(o,x,z,9)){const[s,l]=o.P.near(x,z);if(l<o.hw+m){r=1;if(o.Y(s)<3.2)return 2}}if(!r)for(const o of this.fw){const b=o.b||(o.b=World.bb(o.P.P));if(x>b[0]-6&&x<b[2]+6&&z>b[1]-6&&z<b[3]+6&&o.P.near(x,z)[1]<o.h+m*.7)r=1}return r};this.under=hit;
 let a=0;for(const t of d.trees){const q=hit(t[0]/10,t[1]/10,1.3);if(q===2||q&&t[2]!==2){t[3]=0;a++}}const n=d.props.length;d.props=d.props.filter(p=>{const q=hit(p[1]/10,p[2]/10,.5);return!(q===2||q&&/lamp|flag|ad|dsign|parasol/.test(p[0]))});this.cutn=[a,n-d.props.length]},
 nr:(o,x,z,m)=>x>o.bb[0]-m&&x<o.bb[2]+m&&z>o.bb[1]-m&&z<o.bb[3]+m,
 walks(){const Y=this.Y;const on=(x,z,me,k=.25)=>this.fw.some(q=>{if(q===me)return false;const b=q.b||(q.b=World.bb(q.P.P));return x>b[0]-3&&x<b[2]+3&&z>b[1]-3&&z<b[3]+3&&q.P.near(x,z)[1]<q.h-k}),block=(x,z)=>{const B=City.at(x,z);return B&&!B.ghost&&B.h>Y+.5};const E=City.edge,inn=(x,z)=>x>E[0]-20&&x<E[2]+20&&z>E[1]-20&&z<E[3]+20;
