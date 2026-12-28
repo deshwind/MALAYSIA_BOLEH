@@ -1,14 +1,26 @@
 MALAYSIA boleh uses these materials.
 
-Street layout, parks, rivers, railways and building positions: (c) OpenStreetMap contributors, Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright. Simplified and scaled down for this game.
+Map: streets, buildings, parks, water and railways (c) OpenStreetMap contributors,
+Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright
+Changes: cut out, simplified and turned into a game map. Many shop and building names were changed.
+The map data made from it (data/map.js) is offered under the same licence.
 
-Buildings, rooms, furniture, street furniture, clothes, knife and guns: modelled for this game in Blender.
-Billboards and shop names: drawn for this game. Every brand on them is made up.
+Cars: low-poly car models by Quaternius (https://quaternius.com), CC0. Repacked and repainted.
 
-People and movement: Microsoft Rocketbox avatars, faces and animations (resized, recoloured and repacked)
+The Malaysian cars, buses, lorries, police, ambulance, fire engine, helicopter, planes and balloons,
+and the buildings, people, trees, trains, rooms, food pictures, signs and sound effects: made for this game in code.
+Perodoa, Protong, AsiaAir and Air Malaysia are jokes made for this game, which has no connection to any real company.
+Shop names, product names, billboards and people are made up.
+
+Radio songs: lyrics and briefs written for this game, performed by the ACE-Step 1.5 music model (MIT License).
+Sound of the crowd: computer voices made with Kokoro-82M by hexgrad (Apache License 2.0). No real person speaks.
+
+Lettering: Fredoka, copyright 2016 The Fredoka Project Authors, SIL Open Font License 1.1.
+The licence is in fonts/OFL.txt.
+
+3D engine: three.js r128, copyright (c) 2010-2021 three.js authors.
+
 MIT License
-
-Copyright (c) 2020 Microsoft
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -27,43 +39,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Walking, running and jumping: the data used in this project was obtained from mocap.cs.cmu.edu.
-The database was created with funding from NSF EIA-0196217. BVH conversion by Bruce Hahne.
-Changes: cut into single strides, blended, and moved onto the game's own skeletons.
-
-Voices: computer voices made with Kokoro-82M by hexgrad (Apache License 2.0,
-https://www.apache.org/licenses/LICENSE-2.0) through kokoro-onnx (MIT License). No real person speaks.
-Radio songs: lyrics and briefs written for this game, performed by the ACE-Step 1.5 music model (MIT License).
-Radio shows, adverts, phone-ins and news: written for this game.
-
-Sports car: "Car Concept" (c) 2024 Darmstadt Graphics Group GmbH, model and textures by Eric Chadwick,
-based on a public domain model by Unity Fan. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-Changes: simplified, repainted, badges and logos removed.
-
-Other vehicles, all from Sketchfab under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-Changes: resized, simplified, repainted, wheels and glass split off, badges, logos and number plates removed.
-  Saloon, taxi and police car: "Red Car" by exoad, https://sketchfab.com/3d-models/e9682f3ffef44d9db7283725f3e00b1d
-  Estate car: "Electric Car" by magicmouse, https://sketchfab.com/3d-models/c99e544549a244ce87938a9e3ab4e0e5
-  Compact: "Tico car" by Jamshidbek, https://sketchfab.com/3d-models/d9c29cddd29847b49682be539fa79cfc
-  Classic saloon: "Sedan Car" by gamerdum3, https://sketchfab.com/3d-models/2dc5c19d03bf481d863078b106b8e624
-  Coupe: "Black and white Car" by WarrenEaves, https://sketchfab.com/3d-models/e7e1a727e8fd40d3ac6d85727b726b8b
-  Pickup: "Pickup" by Krimzik, https://sketchfab.com/3d-models/aa1ff58f50ba4286b4e0c987824ed571
-  Van: "Van" by 3DDomino, https://sketchfab.com/3d-models/c89ad2900f504c20b9112267ed085670
-  Bus: "Bus_F" by gabagh.qardan, https://sketchfab.com/3d-models/38fe7e066b484e74ac726f5147745fd3
-  Refuse lorry: "Truck-Project" by miroslavstoqnov1163, https://sketchfab.com/3d-models/3e03fbff124f4a2fa366bd77b2efff11
-  Lorry: "Just a truck" by Shonan, https://sketchfab.com/3d-models/56f462ac530840999e3f17a0163fbcac
-  Parked articulated lorries: "Semi Truck" by Ervinas, https://sketchfab.com/3d-models/65d325c2fc9443d88c61dc01976b8291
-  Motorbike: "Mid-poly street motorcycle" by Tony Cheuk, https://sketchfab.com/3d-models/6c576c901a094b0d83e490a10c7b8021
-
-Surface photographs: Poly Haven (https://polyhaven.com/textures) and ambientCG (https://ambientcg.com), CC0. Resized, evened out and recoloured.
-  Roads and pavements: Asphalt Pit Lane, Asphalt 02, Brick Pavement 03, Granite Tile 04, Red Brick Pavers, Square Concrete Pavers, Rubberized Track, Brushed Concrete
-  Walls and roofs: Red Brick, Worn Mossy Plasterwall, White Plaster 02, Painted Plaster Wall, Concrete Wall 008, Exterior Wall Cladding 03, Rectangular Facade Tiles, Granite Tile 03, Painted Metal Shutter, Corrugated Iron, Clay Roof Tiles 02, Terracotta Floor Tiles
-  Ground: Red Laterite Soil Stones, Leaves Forest Ground, Brown Mud Leaves 01, Leafy Grass, Forrest Ground 01 and others
-Scanned trees, plants and objects: Poly Haven (https://polyhaven.com/models), CC0. Rebuilt with fewer triangles, leaves cut out one by one, labels painted out.
-  Trees and shrubs: Jacaranda Tree, Island Tree 01 and 02, Tree Small 02, Searsia Lucida, Shrub Sorrel 01
-  Small plants: Fern 02, Anthurium Botany 01, Calathea Orbifolia 01, Periwinkle, Nettle, Dandelion 01, Weed Plant 02, Grass Medium 01 and 02, Grass Bermuda 01
-  Objects: Plastic Monobloc Chair 01, Small LPG Tank, Wet Floor Sign 01, Hand Truck, Wicker Basket 02, Ceiling Fan, Standing Chalkboard 01, Planter Pot Clay, Potted Plants, Outdoor Table Chair Set 01, Tree Stump 01, Dry Branches, Rock Moss Set 01, Bananas and others
-Photographed skies: Poly Haven (https://polyhaven.com/hdris), CC0: Qwantani Dawn, Dusk 2 and Moon Noon, Table Mountain 1 and 2, Kloofendal 48d Partly Cloudy, Sunflowers, Wasteland Clouds, Kloppenheim 03 and 06, Belfast Sunset, Overcast Soil and Mud Road (the "pure sky" versions), resized and split into a smooth and a sharp layer.
-
-3D engine: three.js, copyright (c) 2010-2021 three.js authors, MIT License.
