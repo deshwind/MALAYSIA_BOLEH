@@ -34,10 +34,10 @@ case'talk':{const q=sin(t*1.9+p.sd*8),w=max(0,sin(t*.6+p.sd*4));sr=-.35-.4*w-.1*
 case'serve':{const q=sin(t*3.2+p.sd*7),w=sin(t*.5+p.sd*3);sr=-.72+.12*q;er=1.12+.16*q;sl=-.62;el=1.2+.08*w;hx=.34;lean=.1;hyw=.2*w;break}
 case'swim':{const q=smooth(.35,1.5,v),w=ph*TAU,a=wrap(w),b=wrap(w+PI),n=sin(t*3.1),m=sin(t*3.1+2.1);sway=wad=tw=lean=0;sp=1.13*q;lz=.13*sin(w)*q;bob=q*.30+.03*sin(t*2.1);sl=mix(-.3+.12*n,a,q);sr=mix(-.3-.12*n,b,q);el=mix(.35,.25+.8*max(0,sin(a)),q);er=mix(.35,.25+.8*max(0,sin(b)),q);zl=mix(1.05+.28*n,.1,q);zr=mix(-1.05-.28*n,-.1,q);hl=mix(.5+.35*n,.26*sin(w*3),q);hr=mix(.5+.35*m,-.26*sin(w*3),q);kl=mix(.8+.35*m,.28,q);kr=mix(.8+.35*n,.28,q);al=ar=-.5*q;hx=-.92*q;hyw=.12*sin(w)*q;break}
 case'climb':{const u=p.ck||0,q=sin(u*PI);sway=wad=tw=0;lean=.55*q;sl=sr=mix(-2.0,-.1,smooth(0,.75,u));el=er=.5*q+.15;zl=.18;zr=-.18;hl=1.25*smooth(.15,.6,u)*(1-smooth(.7,1,u));kl=1.5*smooth(.15,.6,u)*(1-smooth(.7,1,u));hr=.3*q;kr=.5*q;al=ar=0;hx=-.25*q;break}
-case'photo':sl=sr=-1.5;el=er=.35;zl=-.1;zr=.1;hx=0;hyw=0;break;case'cheer':sl=sr=0;zl=2.1+.15*sin(t*7);zr=-2.1+.15*sin(t*7);el=er=.1;bob+=.05*abs(sin(t*7));break}
+case'photo':sl=sr=-1.5;el=er=.35;zl=-.1;zr=.1;hx=0;hyw=0;break;case'dive':{const q=smooth(1.2,2,p.tip||0),w=sin(t*13+p.sd*9)*.05;lean=-.12;sl=sr=mix(-.5,.45,q);zl=mix(1.35,.38,q)+w;zr=-mix(1.35,.38,q)+w;el=er=mix(.75,.1,q);hl=hr=mix(-.15,-.05,q);kl=mix(.85,.15,q)+w;kr=mix(.85,.15,q)-w;hlz=.16*(1-q);hrz=-.16*(1-q);hx=mix(-.75,-.35,q);break}case'cheer':sl=sr=0;zl=2.1+.15*sin(t*7);zr=-2.1+.15*sin(t*7);el=er=.1;bob+=.05*abs(sin(t*7));break}
 if(p.arm==='phone'&&run<.1&&p.pose!=='sit'&&p.pose!=='serve'&&p.pose!=='photo'){sr=-.85;er=.95;yr=.3;zr=-.02;hx=.2;hyw*=.2}if(p.hold)p.hold(p);
 if(p.arm==='brolly'){sr=-.75;er=1.5;zr=-.02;yr=.15}if(p.wave>0){const w=smooth(0,.2,p.wave);sr=mix(sr,-.3,w);zr=mix(zr,-2.35+.35*sin(t*14),w);er=mix(er,.35,w)}
-const M0=R[0];// whole body placed in the street
+if(p.tip)sp+=p.tip;const M0=R[0];// whole body placed in the street
 const B0=[c,0,s,p.X, 0,k,0,y, -s,0,c,p.Z];const K=JO;J(M0,B0,0,K.hip,0,lean*.35+sp,tw*.8,lz+wad);const dy=bob*k;M0[3]+=(sway*cos(p.y))*k;M0[11]+=(-sway*sin(p.y))*k;M0[7]+=dy;
 J(R[1],M0,0,K.waist,0,lean*.8+br*.4,-tw*1.7,-lz*1.4-wad*.5);J(R[2],R[1],0,K.neck,0,hx-lean*.7,hyw+tw*.8,-wad*.35);
 J(R[3],R[1],K.sx,K.sy,0,sl,yl,zl);J(R[4],R[3],K.ex,K.ey,0,-el,0,0);J(R[5],R[1],-K.sx,K.sy,0,sr,yr,zr);J(R[6],R[5],-K.ex,K.ey,0,-er,0,0);

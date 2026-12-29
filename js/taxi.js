@@ -34,9 +34,9 @@ clear(){const c=this.c;if(this.st==='ride'){Me.rider=null;Me.eye=null;Me.mode='f
 update(dt){if(!dt||!this.st||World.inside)return;const c=this.c;if(!Cars.list.includes(c)){if(this.st==='ride'){Cars.list.push(c);c.dead=0;this.set(c,this.q.to)}else{UI.toast('The taxi got lost. Call another one');this.clear();return}}this.w+=dt;const S=c.stop;
 // stuck behind something for a long time: squeeze past
 if(c.v<.3&&!c.hold&&!c.red){this.sk=(this.sk||0)+dt;if(this.sk>14){c.free=5;this.sk=0}}else if(c.v>2)this.sk=0;
-if(S&&!c.lk&&c.e===S[0]&&c.d===S[1]&&c.s>S[2]-3.4&&c.v<.7){c.hold=1;c.v=0;if(this.st==='come'){this.st='wait';this.w=0;Sound.horn('taxi');UI.toast('Your taxi is here')}else if(this.st==='ride')return this.done()}
+if(S&&!c.lk&&c.e===S[0]&&c.d===S[1]&&c.s>S[2]-3.4&&c.v<.7){c.hold=1;c.v=0;if(this.st==='come'){this.st='wait';this.w=0;Sound.beeps('teksi');UI.toast('Your taxi is here')}else if(this.st==='ride')return this.done()}
 if(this.st==='come'){const p=UI.pins.find(p=>p.k==='cab');if(p){p.x=c.x;p.z=c.z}if(this.w>75){this.set(c,S)}}
-else if(this.st==='wait'){const p=UI.pins.find(p=>p.k==='cab');if(p){p.x=c.x;p.z=c.z}const d=hypot(c.x-Me.X,c.z-Me.Z);if(this.w>40&&!this.hk){this.hk=1;Sound.horn('taxi');UI.toast('Your taxi is still waiting')}if(this.w>100||d>170){UI.toast('The taxi could not wait any longer');this.hk=0;this.clear()}}
+else if(this.st==='wait'){const p=UI.pins.find(p=>p.k==='cab');if(p){p.x=c.x;p.z=c.z}const d=hypot(c.x-Me.X,c.z-Me.Z);if(this.w>40&&!this.hk){this.hk=1;Sound.beeps('teksi');UI.toast('Your taxi is still waiting')}if(this.w>100||d>170){UI.toast('The taxi could not wait any longer');this.hk=0;this.clear()}}
 else if(this.st==='ride')this.talk(dt)},
 // ---- in the back seat
 getIn(){const q=this.q,c=this.c;if(Game.money<q.fare){UI.toast('You need RM '+q.fare);Sound.nay();return}Game.pay(-q.fare);this.hk=0;this.st='ride';this.w=0;this.sk=0;UI.unpin('cab');c.hold=0;c.stop=q.to;Me.mode='ride';Me.rider=this;Me.p.hide=true;Me.p.v=0;Me.cy=c.y+.62;Me.cp=.02;this.pa=c.y;this.ft=5;this.said={};this.tk=2;this.early=0;this.old=[Nav.to,Nav.goal];Nav.to=[q.to[4][0],q.to[4][1],q.name];Nav.P=q.P;if(!this.m)this.m=Gfx.add(this.cabin(),M.flat2,{move:true,cast:false,cull:false});this.man(true);Sound.door();Sound.engine(true,'taxi');Me.eye=(dt,cam)=>this.eye(dt,cam);Game.on('cab')},

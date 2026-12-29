@@ -13,7 +13,7 @@ Perodoa, Protong, AsiaAir and Air Malaysia are jokes made for this game, which h
 Shop names, product names, billboards and people are made up.
 
 Radio songs: lyrics and briefs written for this game, performed by the ACE-Step 1.5 music model (MIT License).
-Sound of the crowd: computer voices made with Kokoro-82M by hexgrad (Apache License 2.0). No real person speaks.
+Car horn: made in code after "Car Horn.wav" by Jan Ruttner (15HPanska_Ruttner_Jan), Wikimedia Commons, CC0.
 
 Lettering: Fredoka, copyright 2016 The Fredoka Project Authors, SIL Open Font License 1.1.
 The licence is in fonts/OFL.txt.
