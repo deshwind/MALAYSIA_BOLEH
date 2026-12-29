@@ -13,7 +13,6 @@ list(k,n=4){const X=World.inside?World.room.out[0]:Me.X,Z=World.inside?World.roo
 view(S,w,h,seed,px=60){const day=Sky.hour>6.8&&Sky.hour<19.2;return S.txt(w,h,null,(x,a,b,W,H1)=>{const q=x.createLinearGradient(a,b,a,b+H1),n=max(5,round(w*2.2)),V=RND(seed*13+9);q.addColorStop(0,day?'#8fc4dc':'#1a2140');q.addColorStop(1,day?'#d8e6e4':'#3a3558');x.fillStyle=q;x.fillRect(a,b,W,H1);for(let i=0;i<n;i++){const X=a+i*W/n,e=H1*V.r(.32,.74);x.fillStyle=V.p(day?['#e8c9a0','#c9d6d2','#e0a890','#b8c8d8','#d8d0b8']:['#2c3050','#383a5e','#2a2a46']);x.fillRect(X,b+H1*.84-e,W/n+1,e);for(let j=0;j<6;j++)for(let k=0;k<3;k++){x.fillStyle=day?'rgba(70,100,120,.45)':V()<.5?'#ffd98a':'#20243e';x.fillRect(X+W/n*(.12+k*.29),b+H1*.87-e+j*H1*.075,W/n*.17,H1*.04)}}
 for(let i=0;i<n*.8;i++){x.fillStyle=day?'#6fae56':'#24403a';x.beginPath();x.arc(a+W*(.04+i*1.22/n),b+H1*.75,H1*.085,0,TAU);x.fill()}x.fillStyle=day?'#8d9296':'#2e3046';x.fillRect(a,b+H1*.87,W,H1*.13);x.fillStyle=day?'#e4dccb':'#45466a';x.fillRect(a,b+H1*.81,W,H1*.06)},px)},
 get day(){return Sky.hour>6.8&&Sky.hour<19.2}};
-Spots.F.push((x,z,h,f)=>Doors.near(x,z,h,f));
 // ---- sitting down, and getting up again
 const Seat={on:null,
 // x,z,y: where and which way; s how high the seat is; ux,uz: where you stand up; keys(L): what else you can do; off(): when you get up

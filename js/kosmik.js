@@ -103,5 +103,5 @@ if(this.hold&&(s==='up'||s==='home'||s==='open')){const t=this.hold;t.a=this.cx;
 leave(){this.st='';Me.eye=null;Me.keys=null;Me.lockMove=false;Me.p.near=false;Me.fov=0;Me.snap=1},
 end(){if(this.st)this.leave();this.L=[];this.st=''}};
 Rooms.add('kosmik',Kos);
-Game.when('ready',()=>{const p=Land.td;if(p)Spots.add({x:p[0]+sin(p.yaw)*.6,z:p[1]+cos(p.yaw)*.6,r:3.6,t:'Go into Kosmik World',go:()=>World.enter('kosmik',{out:[p[0]+sin(p.yaw)*2.4,p[1]+cos(p.yaw)*2.4,p.yaw]})})});
+
 Game.when('begin',()=>{const s=Game.save.claw;Claw.got=Object.assign({},s)});Game.when('save',s=>{s.claw=Claw.got});

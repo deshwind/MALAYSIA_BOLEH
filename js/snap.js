@@ -20,7 +20,7 @@ eaters:['Friends eating together','People enjoying a meal outside.',()=>Snap.who
 songkok:['Baju Melayu','Somebody in a songkok and sampin.',()=>Snap.who(p=>LOOKS[p.k].n==='melayu'),12],
 kurung:['Baju kurung','Somebody in a baju kurung and tudung.',()=>Snap.who(p=>LOOKS[p.k].n==='kurung'),12],
 tourist:['A happy tourist','Cap, beard, backpack, phone. You cannot miss one.',()=>Snap.who(p=>LOOKS[p.k].n==='tourist'),12],
-wave:['Somebody waving at you','Say hi to a person, then be quick with the camera.',()=>Snap.who(p=>p.wave>0),9],
+wave:['Somebody waving at you','Say hi and then bye to a person, and be quick with the camera.',()=>Snap.who(p=>p.wave>0),9],
 brolly:['Umbrellas in the storm','It rains most afternoons, around three or four.',()=>Snap.who(p=>Sky.up(p)),20],
 flag:['The Jalur Gemilang','Our flag, somewhere along the street.',()=>Snap.prop('flag',2.4,1.6),16],
 taxi:['A red and white taxi','They wait in every traffic jam.',()=>Cars.list.concat(Cars.parked).filter(c=>c.k==='taxi'||c.k==='teksi').map(c=>[c.x,.9,c.z,1.6,3]),18],

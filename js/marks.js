@@ -2,8 +2,9 @@
 // ------------------------------------------------------------------ the well-known places, built by hand
 const Marks={sh:null,
 // one big sheet for all landmark signs
-slot(w,h,px=64){const S=2048;w=ceil(w*px);h=ceil(h*px);if(!this.sh){this.sh=cv(S,S);this.x=this.sh.getContext('2d');this.p=[0,0,0];this.g=new Geo(2)}const p=this.p;if(p[0]+w+4>S){p[0]=0;p[1]+=p[2];p[2]=0}if(p[1]+h+4>S)throw Error('sign sheet full');const r=[p[0]+2,p[1]+2,w,h];p[0]+=w+4;p[2]=max(p[2],h+4);return r},
-uv(r){const S=2048;return[(r[0]+.5)/S,1-(r[1]+r[3]-.5)/S,(r[0]+r[2]-.5)/S,1-(r[1]+.5)/S]},
+S:2048,
+slot(w,h,px=64){const S=this.S;w=ceil(w*px);h=ceil(h*px);if(!this.sh){this.sh=cv(S,S);this.x=this.sh.getContext('2d');this.p=[0,0,0];this.g=new Geo(2)}const p=this.p;if(p[0]+w+4>S){p[0]=0;p[1]+=p[2];p[2]=0}if(p[1]+h+4>S)throw Error('sign sheet full');const r=[p[0]+2,p[1]+2,w,h];p[0]+=w+4;p[2]=max(p[2],h+4);return r},
+uv(r){const S=this.S;return[(r[0]+.5)/S,1-(r[1]+r[3]-.5)/S,(r[0]+r[2]-.5)/S,1-(r[1]+.5)/S]},
 // a sign laid along a wall line (outline direction), bending with it. s0..s1 measured from its start; reads left to right from outside
 wrap(P,s0,s1,out,y,h,r,k=NIGHT){const pa=P instanceof Path?P:new Path(P),L=s1-s0,st=[s0];for(const s of pa.S)if(s>s0+.05&&s<s1-.05)st.push(s);st.push(s1);const U0=this.uv(r),g=this.g;g.X=null;const pt=(s,side)=>{const i=side?max(0,pa.seg(s-1e-4)):pa.seg(min(s+1e-4,pa.L-1e-3)),q=pa.at(s),a=pa.P[i],b=pa.P[i+1]||a,l=hypot(b[0]-a[0],b[1]-a[1])||1;return[q[0]+(b[1]-a[1])/l*out,q[1]-(b[0]-a[0])/l*out]};for(let i=0;i<st.length-1;i++){const a=pt(st[i],0),b=pt(st[i+1],1),ua=mix(U0[2],U0[0],(st[i]-s0)/L),ub=mix(U0[2],U0[0],(st[i+1]-s0)/L);g.pic([b[0],y,b[1]],[a[0],y,a[1]],[a[0],y+h,a[1]],[b[0],y+h,b[1]],[ub,U0[1],ua,U0[3]],k)}},
 band(P,s0,s1,out,y,h,c,k=SOLID){const pa=new Path(P),g=City.flat(P[0][0],P[0][1]),Q=[];const st=[s0];for(const s of pa.S)if(s>s0+.05&&s<s1-.05)st.push(s);st.push(s1);const L=st.map(s=>{const q=pa.at(clamp(s,.001,pa.L-.001));return[q[0],y,q[1]]});g.sweep(L,[[0,0],[0,h],[-out,h],[-out,0]],c,k,{caps:true})},

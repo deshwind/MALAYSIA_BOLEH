@@ -60,7 +60,7 @@ for(const[x,z]of[[-7,-3],[0,-3.2],[7,-3],[-5.6,2.6],[5.6,2.6]])R.light(x,z,7,.16
 end(){this.man=null;this.Q=null;Me.eye=null}};
 Rooms.add('cars',{x:0,z:0,name:'Car showroom',sr:20,busy:.03,lt:{sun:[.62,.59,.53],sky:[.60,.60,.58],low:[.52,.50,.46]},build:R=>Garage.build(R),end:()=>Garage.end()});
 // ---- doors in the street, and two cars outside each showroom
-Spots.F.push((x,z,h,foot)=>{if(!foot||World.inside||h>1.2)return null;for(const b in Garage.BR){const u=Street.SP[Garage.BR[b].u];if(!u)continue;const dx=x-u.m[0],dz=z-u.m[1],o=dx*u.nx+dz*u.nz;if(o<-.4||o>2.6||abs(dx*u.ux+dz*u.uz)>u.L/2)continue;return{d:.9,t:'Go in · '+Garage.BR[b].n+' showroom',go:()=>Garage.door(b)}}return null});
+
 Garage.front=()=>{for(const b in Garage.BR){const B=Garage.BR[b],u=Street.SP[B.u];let n=0;for(const[o,s]of[[5.6,2.6],[5.6,-2.8],[4.6,5.4],[4.6,-5.6],[7,0]]){if(n>1)break;const k=B.L[n?3:1],K=Cars.K[k],x=u.m[0]+u.nx*o+u.ux*s,z=u.m[1]+u.nz*o+u.uz*s,y=atan2(u.nx,u.nz)+(s>0?.5:-.5);let ok=1;for(const f of[-K.L,-K.L/2,0,K.L/2,K.L]){const X=x+sin(y)*f,Z=z+cos(y)*f;if(City.road(X,Z)||City.at(X,Z)||World.push(X,Z,.2,K.W+.15))ok=0}if(!ok)continue;Cars.parked.push({v:0,k,x,z,y,h:World.ground(x,z,1),K,c:Fleet.tone(k,Garage.rc(k)),lockd:1,show:1});n++}}};
 Game.when('ready',()=>Garage.front());
 Game.when('begin',()=>{const s=Game.save.garage;Garage.drop();Garage.own={};Garage.rent=null;if(s){Garage.own=Object.assign({},s.own);Garage.rent=s.rent?Object.assign({},s.rent):null;if(s.at){const c=Garage.set(...s.at);if(s.ar&&Garage.rent)c.rent=1}}});

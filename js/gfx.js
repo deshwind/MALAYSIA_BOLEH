@@ -2,9 +2,9 @@
 // ------------------------------------------------------------------ the picture: light, shadow, sky, haze
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z),u=v=>({value:v});
 const U={uCam:u(V3(0,0,0)),uSun:u(V3(0,1,0)),uSunC:u(V3(1,1,1)),uAmbS:u(V3()),uAmbG:u(V3()),uSkyZ:u(V3()),uSkyH:u(V3()),uSkyS:u(V3()),uFog:u(new THREE.Vector4(.0006,0,0,0)),uNight:u(0),uWet:u(0),uTime:u(0),uGrade:u(new THREE.Vector4(.93,1.02,0,0)),
-uSh0:u(null),uSh1:u(null),uSm0:u(new THREE.Matrix4()),uSm1:u(new THREE.Matrix4()),uShK:u(new THREE.Vector4(1,1,1,0)),uLM:u(null),uLMr:u(new THREE.Vector4(0,0,1/320,0)),uFac:u(null),uFacE:u(null),uGrd:u(null),uFlash:u(0),uClay:u(null),uOcc:u(null),uOccR:u(new THREE.Vector4(0,0,0,0)),uHill:u(null),uHillR:u(new THREE.Vector4(0,0,0,1))};
+uSh0:u(null),uSh1:u(null),uSm0:u(new THREE.Matrix4()),uSm1:u(new THREE.Matrix4()),uShK:u(new THREE.Vector4(1,1,1,0)),uLM:u(null),uLMr:u(new THREE.Vector4(0,0,1/320,0)),uFac:u(null),uFacE:u(null),uGrd:u(null),uFlash:u(0),uClay:u(null),uOcc:u(null),uOccR:u(new THREE.Vector4(0,0,0,0)),uHill:u(null),uHillR:u(new THREE.Vector4(0,0,0,1)),uIn:u(null),uInR:u(new THREE.Vector4(0,0,0,0))};
 const HEAD=`precision highp float;precision highp int;precision highp sampler2DArray;precision highp sampler2DShadow;
-uniform vec3 uCam,uSun,uSunC,uAmbS,uAmbG,uSkyZ,uSkyH,uSkyS;uniform vec4 uFog,uShK,uLMr,uGrade;uniform float uNight,uWet,uTime,uFlash;uniform highp sampler2DShadow uSh0,uSh1;uniform mat4 uSm0,uSm1;uniform sampler2D uLM,uClay,uOcc;uniform vec4 uOccR;uniform highp sampler2D uHill;uniform vec4 uHillR;
+uniform vec3 uCam,uSun,uSunC,uAmbS,uAmbG,uSkyZ,uSkyH,uSkyS;uniform vec4 uFog,uShK,uLMr,uGrade;uniform float uNight,uWet,uTime,uFlash;uniform highp sampler2DShadow uSh0,uSh1;uniform mat4 uSm0,uSm1;uniform sampler2D uLM,uClay,uOcc;uniform vec4 uOccR;uniform sampler2D uIn;uniform vec4 uInR;uniform highp sampler2D uHill;uniform vec4 uHillR;
 // the forest hill lifts whatever stands on it; gH is how much, so light near the ground still works from the ground up
 float gH=0.;float hl(vec2 p){vec2 q=(p-uHillR.xy)*uHillR.z;if(q.x<=0.||q.y<=0.||q.x>=1.||q.y>=uHillR.w)return 0.;return textureLod(uHill,vec2(q.x,q.y/uHillR.w),0.).r;}
 vec3 hn(vec3 n,vec2 p,float h){if(h<.02)return n;return normalize(vec3(n.x-(hl(p+vec2(1.5,0.))-hl(p-vec2(1.5,0.)))/3.*n.y,n.y,n.z-(hl(p+vec2(0.,1.5))-hl(p-vec2(0.,1.5)))/3.*n.y));}
@@ -18,7 +18,9 @@ if(f>0.){vec3 w=(uSm1*vec4(p+n*uShK.y*off,1.)).xyz;vec2 g=abs(w.xy-.5);float o=m
 vec3 lamps(vec3 p,vec3 n){vec2 q=(p.xz-uLMr.xy)*uLMr.z+.5;if(q.x<=0.||q.y<=0.||q.x>=1.||q.y>=1.)return vec3(0);vec3 c=texture(uLM,q+n.xz*uLMr.z*1.2).rgb;c=c*c*8.;c/=1.+.95*max(c.r,max(c.g,c.b));float h=max(abs(p.y-gH-uLMr.w)-1.5,0.);return c*exp(-h*.17)*(.72+.28*abs(n.y));}
 // how much open sky a place near the ground sees (worked out once for the whole city)
 vec2 occ(vec3 p){vec2 q=(p.xz-uOccR.xy)*uOccR.zw;if(uOccR.z==0.||q.x<=0.||q.y<=0.||q.x>=1.||q.y>=1.)return vec2(1);vec2 o=texture(uOcc,q).rg;float h=max(p.y-gH,0.);return vec2(mix(1.,o.r,exp(-h*.05)),mix(1.,o.g,exp(-h*.9)));}
-vec3 shade(vec3 b,vec3 n,float ao,vec3 p){float nl=dot(n,uSun);float s=nl>-.2?shadow(p,n):0.;s=mix(.10,1.,s);float d=smoothstep(-.20,.72,nl)*s;vec2 oc=occ(p);vec3 a=mix(uAmbG,uAmbS,n.y*.5+.5)*(.40+.60*ao)*ao*oc.x*(.25+.75*oc.y);a+=uSunC*uAmbG*(1.-abs(n.y))*.30*oc.x;vec3 l=uSunC*d*(.8+.2*ao)*(.72+.28*oc.y)+a;if(uNight>.01)l+=lamps(p,n)*uNight*(.5+.5*ao);l+=uFlash*vec3(.7,.8,1.)*max(n.y,.2);return b*l;}
+vec3 shade(vec3 b,vec3 n,float ao,vec3 p){float nl=dot(n,uSun);float s=nl>-.2?shadow(p,n):0.;s=mix(.10,1.,s);float d=smoothstep(-.20,.72,nl)*s;vec2 oc=occ(p);vec3 a=mix(uAmbG,uAmbS,n.y*.5+.5)*(.40+.60*ao)*ao*oc.x*(.25+.75*oc.y);a+=uSunC*uAmbG*(1.-abs(n.y))*.30*oc.x;vec3 l=uSunC*d*(.8+.2*ao)*(.72+.28*oc.y)+a;if(uNight>.01)l+=lamps(p,n)*uNight*(.5+.5*ao);l+=uFlash*vec3(.7,.8,1.)*max(n.y,.2);
+// under the lamps of a shop: no sun, no rain clouds, the same at noon and at midnight
+if(uInR.w>.5){float h=p.y-gH;if(h<4.2&&h>-.3){vec2 q=(p.xz+n.xz*.35-uInR.xy)*uInR.z+.5;if(q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.){vec4 r=texture(uIn,q);if(r.a>.004)l=mix(l,r.rgb*(.30+.55*ao)*(.86+.22*n.y+.07*n.x-.05*n.z)*1.16,r.a);}}}return b*l;}
 // soft hand-made surface: gentle blotches of light and warm tone, and a slightly uneven face
 vec3 clay(vec3 b,inout vec3 n,vec3 l,float k){vec2 q;vec3 T,B;if(abs(n.y)>.72){q=l.xz;T=vec3(1.,0.,0.);B=vec3(0.,0.,1.);}else if(abs(n.x)>abs(n.z)){q=l.zy;T=vec3(0.,0.,1.);B=vec3(0.,1.,0.);}else{q=l.xy;T=vec3(1.,0.,0.);B=vec3(0.,1.,0.);}
 vec4 a=texture(uClay,q*.085),d=texture(uClay,q*.62+.37);b*=1.+(a.r-.5)*.26*k+(d.b-.5)*.10*k+(d.r-.5)*.09*k;b*=mix(vec3(1.045,1.,.945),vec3(.955,1.,1.05),clamp(a.g*1.6-.3,0.,1.));n=normalize(n+(T*(d.r-.5)+B*(d.g-.5))*.20*k);return b;}
@@ -26,7 +28,8 @@ vec3 haze(vec3 c,vec3 p,inout float g){vec3 v=p-uCam;float d=length(v);v/=d;floa
 vec4 fin(vec3 c,float g){float l=dot(c,vec3(.3,.59,.11));c=max(mix(vec3(l),c,uGrade.x),0.)*uGrade.y;c=mix(c,1.-exp(-(c-.72)/.28)*.28,step(.72,c));return vec4(sqrt(clamp(c,0.,1.)),clamp(g,0.,1.));}
 `;
 const VTX=`in vec3 position;in vec4 aN;in vec4 aC;uniform mat4 viewMatrix,projectionMatrix,modelMatrix;out vec3 vP,vN;out vec4 vC;out float vA,vH;`;
-const LIFT=/gl_Position=projectionMatrix\*viewMatrix\*(.+);\}$/,lift=(v,f)=>v.replace(LIFT,'vec4 hw=$1;float hh=hl(hw.xz);hw.y+=hh;'+(f?'vP.y+=hh;vH=hh;vN=hn(vN,hw.xz,hh);':'')+'gl_Position=projectionMatrix*viewMatrix*hw;}');
+// at: the spot whose height counts (its own spot by default); pull: layers on the ground come a little closer to the eye, so the slope never swallows them
+const LIFT=/gl_Position=projectionMatrix\*viewMatrix\*(.+);\}$/,AT=/\/\*at (.+?)\*\//,PULL=/\/\*pull (.+?)\*\//,lift=(v,f)=>{const a=AT.exec(v),p=PULL.exec(v);return v.replace(LIFT,'vec4 hw=$1;vec2 ho='+(a?a[1]:'hw.xz')+';float hh=hl(ho);hw.y+=hh;'+(f?'vP.y+=hh;vH=hh;'+(a?'if(ho==hw.xz)':'')+'vN=hn(vN,hw.xz,hh);':'')+(p?'if(hh>.01){float pu='+p[1]+';if(pu>0.){vec3 pe=uCam-hw.xyz;float pd=length(pe);hw.xyz+=pe*min(.3,pu*(1.+pd*.012)/pd);}}':'')+'gl_Position=projectionMatrix*viewMatrix*hw;}')},OWN='/*at modelMatrix[3].x!=0.||modelMatrix[3].z!=0.?modelMatrix[3].xz:hw.xz*/',LOWP='/*pull aN.y>.7&&position.y<.3&&modelMatrix[3].x==0.&&modelMatrix[3].z==0.?.06+position.y*.2:0.*/';
 const mat=(vs,fs,{air,...o}={},ex={})=>new THREE.RawShaderMaterial(Object.assign({uniforms:Object.assign({},U,ex),vertexShader:HEAD+(air?vs:lift(vs,vs.startsWith(VTX))),fragmentShader:HEAD+(vs.startsWith(VTX)&&!fs.includes('in float vH;')?fs.replace('void main(){','in float vH;void main(){gH=vH;'):fs),glslVersion:THREE.GLSL3},o));
 // what each surface code does with its colour
 const SURF=`vec3 surf(vec4 col,vec3 n,float ao,vec3 p,inout float g){int k=int(col.a*255.+.5);vec3 b=lin(col.rgb);vec3 c;
@@ -37,11 +40,13 @@ if(k==246){float t=mod(uTime+col.b*30.,30.),q=col.g>.5?mod(t+15.,30.):t;float w=
 if(k==252){vec3 v=normalize(p-uCam),r=reflect(v,n);float f=pow(1.-max(dot(-v,n),0.),3.);r.y=abs(r.y)*.9+.05;c=mix(shade(b,n,ao,p),sky(r)*(.80),.16+.42*f);float w=uNight*.0;return c+w;}
 return shade(b,n,ao,p);}`;
 const M={};
-M.flat=mat(VTX+`out vec3 vL;void main(){vL=position;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*aN.xyz;vA=aN.w;vC=aC;gl_Position=projectionMatrix*viewMatrix*w;}`,
+M.flat=mat(VTX+OWN+LOWP+`out vec3 vL;void main(){vL=position;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*aN.xyz;vA=aN.w;vC=aC;gl_Position=projectionMatrix*viewMatrix*w;}`,
 SURF+`in vec3 vP,vN,vL;in vec4 vC;in float vA;out vec4 o;void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;float g=0.;vec4 k=vC;if(k.a>.985)k.rgb=clamp(sqrt(clay(lin(k.rgb),n,vL,1.)),0.,1.);vec3 c=surf(k,n,vA,vP,g);c=haze(c,vP,g);o=fin(c,g);}`);
 M.flat2=M.flat.clone();M.flat2.uniforms=M.flat.uniforms;M.flat2.side=THREE.DoubleSide;
+// for rings on the ground: they bend with the slope
+M.drape=mat(VTX+`/*pull .09*/out vec3 vL;void main(){vL=position;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=vec3(0.,1.,0.);vA=aN.w;vC=aC;gl_Position=projectionMatrix*viewMatrix*w;}`,M.flat.fragmentShader.slice(HEAD.length).replace('in float vH;void main(){gH=vH;','void main(){'),{side:THREE.DoubleSide});
 // painted walls: a sheet of small hand-painted squares, one per window bay, so buildings stay light but detailed
-M.wall=mat(VTX+`in vec2 aU;in vec4 aS;out vec2 vU;flat out vec4 vS;void main(){vP=position;vN=aN.xyz;vA=aN.w;vC=aC;vU=aU;vS=aS;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+M.wall=mat(VTX+`/*pull position.y<.3?.05:0.*/in vec2 aU;in vec4 aS;out vec2 vU;flat out vec4 vS;void main(){vP=position;vN=aN.xyz;vA=aN.w;vC=aC;vU=aU;vS=aS;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
 `uniform sampler2DArray uFac,uFacE;in vec3 vP,vN;in vec4 vC;in float vA;in vec2 vU;flat in vec4 vS;out vec4 o;
 void main(){vec3 n=normalize(vN);vec2 c=floor(vU+vec2(1e-4)),f=vU-c,dx=dFdx(vU),dy=dFdy(vU);float r=h21(c*vec2(1.7,2.3)+vS.z*3.71),r2=h21(c.yx*3.1+vS.z*1.37+9.);float L=vS.x+floor(r*vS.y*.9999);
 vec4 t=textureGrad(uFac,vec3(f,L),dx,dy);vec4 e=textureGrad(uFacE,vec3(f,L),dx,dy);
@@ -61,7 +66,7 @@ float em=e.r*uNight*on;if(vS.w>200.){col=mix(col,b*lc*1.15,min(1.,em*1.2));g=em*
 if(vS.w>1.5&&vS.w<2.5){col+=b*uNight*vec3(.36,.36,.35);g=max(g,uNight*.08);}
 col=haze(col,vP,g);o=fin(col,g);}`);
 // ground: painted tiles repeating every few metres
-M.ground=mat(VTX+`void main(){vP=position;vN=aN.xyz;vA=aN.w;vC=aC;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+M.ground=mat(VTX+`/*pull aC.r*255.>10.5&&aC.r*255.<13.5?(aC.r*255.>11.5?.075:.05):0.*/void main(){vP=position;vN=aN.xyz;vA=aN.w;vC=aC;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
 `uniform sampler2DArray uGrd;in vec3 vP,vN;in vec4 vC;in float vA;out vec4 o;void main(){vec3 n=normalize(vN);float L=floor(vC.r*255.+.5),sc=vC.g*25.5;vec2 q=vP.xz/sc;if(vC.b>.001){float a=vC.b*3.14159265,ca=cos(a),sa=sin(a);q=vec2(ca*q.x+sa*q.y,-sa*q.x+ca*q.y);}float g=0.;vec3 b;
 if(L>13.5){vec2 w=vP.xz;float a=vn(w*.35+uTime*vec2(.25,.18)),d=vn(w*.8-uTime*vec2(.2,.33));vec3 m=normalize(vec3((a-.5)*.25,1.,(d-.5)*.25));vec3 v=normalize(vP-uCam),r=reflect(v,m);r.y=abs(r.y);float f=pow(1.-max(dot(-v,m),0.),3.);b=L>15.5?vec3(.05,.33,.36):L>14.5?vec3(.10,.50,.62):vec3(.10,.24,.22);vec3 c=shade(b,vec3(0,1,0),vA,vP);c=mix(c,sky(r),.25+.6*f);c+=smoothstep(.66,.72,a*.5+d*.5)*.25*(uSunC+uAmbS*.3);c=haze(c,vP,g);o=fin(c,0.);return;}
 vec4 t=texture(uGrd,vec3(q,L));float big=vn(vP.xz*.045)+vn(vP.xz*.13+7.)*.6;b=lin(t.rgb)*(.86+.19*big);{vec4 d=texture(uClay,vP.xz*.43),m=texture(uClay,vP.xz*.031+.2);b*=1.+(d.b-.5)*.13+(m.r-.5)*.24+(d.r-.5)*.10;b*=mix(vec3(1.04,1.,.95),vec3(.96,1.,1.045),clamp(m.g*1.6-.3,0.,1.));n=normalize(n+vec3(d.r-.5,0.,d.g-.5)*.22+vec3(t.a-.5,0.,0.)*0.);}
@@ -76,9 +81,9 @@ M.cloud=mat(`in vec3 position;in vec4 aK;in vec3 aQ;uniform mat4 viewMatrix,proj
 `uniform sampler2D uCl;in vec2 vU;in vec3 vD;in float vI;out vec4 o;void main(){vec4 t=texture(uCl,vU);if(t.a<.01)discard;float l=t.r;vec3 d=normalize(vD);float s=max(dot(d,uSun),0.);vec3 hi=uSunC*1.05+uAmbS*.55,lo=mix(uAmbS*.95,uSkyH,.35);lo=mix(lo,uSkyZ*.5,uFog.z*.5);vec3 c=mix(lo,hi,l);c+=uSunC*pow(s,6.)*.25;float h=1.-smoothstep(.0,.16,d.y);c=mix(c,sky(d),h*.55+uNight*.35);float a=t.a*smoothstep(.0,.05,d.y)*(1.-uNight*.45);vec4 f=fin(c,0.);o=vec4(f.rgb*a,a);}`,{side:THREE.DoubleSide,depthWrite:false,transparent:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneMinusSrcAlphaFactor},{uCl:u(null)});
 const DV=`uniform mat4 viewMatrix,projectionMatrix,modelMatrix;in vec3 position;`,DF=`precision mediump float;out vec4 o;void main(){o=vec4(1);}`;
 const dmat=(vs,o={},ex={})=>new THREE.RawShaderMaterial(Object.assign({uniforms:Object.assign({},U,ex),vertexShader:HEAD+lift(vs),fragmentShader:DF,glslVersion:THREE.GLSL3,colorWrite:false,side:THREE.DoubleSide},o));
-M.dep=dmat(DV+`void main(){gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`);
+M.dep=dmat(DV+OWN+`void main(){gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`);
 // signs and pictures drawn on their own sheet: aU is the place on the sheet, colour code 254 lights up at night
-M.sign=ex=>mat(VTX+`in vec2 aU;out vec2 vU;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*aN.xyz;vA=aN.w;vC=aC;vU=aU;gl_Position=projectionMatrix*viewMatrix*w;}`,
+M.sign=ex=>mat(VTX+OWN+`in vec2 aU;out vec2 vU;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*aN.xyz;vA=aN.w;vC=aC;vU=aU;gl_Position=projectionMatrix*viewMatrix*w;}`,
 `uniform sampler2D uT;in vec3 vP,vN;in vec4 vC;in float vA;in vec2 vU;out vec4 o;void main(){vec4 t=texture(uT,vU);if(t.a<.35)discard;vec3 n=normalize(vN);float g=0.;int k=int(vC.a*255.+.5);vec3 b=lin(t.rgb)*lin(vC.rgb);vec3 c=shade(b,n,vA,vP);if(k==254){c=mix(c,b*1.02,uNight);g=uNight*.26*max(max(t.r,t.g),t.b);}else if(k==253){c=mix(max(c,b*.85),b*1.15,uNight);g=.08+uNight*.3;}c=haze(c,vP,g);o=fin(c,g);}`,{side:THREE.FrontSide},ex);
 
 const Gfx={q:{px:1,msaa:4,sh:2048,far:2048,bloom:true},
@@ -117,7 +122,7 @@ if(!k.ok){const g=this.gl,t=R.properties.get(k.t.depthTexture).__webglTexture;R.
 const b=new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);U[k.i?'uSm1':'uSm0'].value.multiplyMatrices(b,c.projectionMatrix).multiply(c.matrixWorldInverse)},
 fr:0,
 render(fx,fz){Hill.up();try{this.draw(fx,fz)}finally{Hill.down()}},
-draw(fx,fz){const R=this.R,cam=this.cam;this.fr++;R.info.reset();cam.updateMatrixWorld();U.uCam.value.setFromMatrixPosition(cam.matrixWorld);if(fx===undefined){const d=cam.getWorldDirection(V3());fx=U.uCam.value.x+d.x*30;fz=U.uCam.value.z+d.z*30}
+draw(fx,fz){const R=this.R,cam=this.cam;this.fr++;R.info.reset();if(Walk.dirty)Walk.paint(R);cam.updateMatrixWorld();U.uCam.value.setFromMatrixPosition(cam.matrixWorld);if(fx===undefined){const d=cam.getWorldDirection(V3());fx=U.uCam.value.x+d.x*30;fz=U.uCam.value.z+d.z*30}
 const n=this.casc[0],f=this.casc[1];U.uShK.value.set(2*n.r/n.s*1.1,2*f.r/f.s*1.2,.9/n.s,1/f.s);this.cascade(n,fx,fz);this.cascade(f,fx,fz,this.fr<3);
 // night light map
 if(U.uNight.value>.01||this.fr<3){const A=this.lA.array,B=this.lB.array;let k=0;const x=U.uCam.value.x,z=U.uCam.value.z;const d=cam.getWorldDirection(V3()),cx=round((x+d.x*70)/2)*2,cz=round((z+d.z*70)/2)*2;U.uLMr.value.x=cx;U.uLMr.value.y=cz;for(const l of this.lights){if(k>=1200)break;if(abs(l[0]-cx)>175||abs(l[1]-cz)>175)continue;A[k*4]=l[0];A[k*4+1]=l[1];A[k*4+2]=l[2];A[k*4+3]=l[6]??-99;B[k*4]=l[3];B[k*4+1]=l[4];B[k*4+2]=l[5];B[k*4+3]=0;k++}this.lG.instanceCount=k;this.lA.needsUpdate=this.lB.needsUpdate=true;R.setRenderTarget(this.lm);R.setClearColor(0,1);R.clear();if(k)R.render(this.lmS,this.lmC)}
