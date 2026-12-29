@@ -8,12 +8,17 @@ The map data made from it (data/map.js) is offered under the same licence.
 Cars: low-poly car models by Quaternius (https://quaternius.com), CC0. Repacked and repainted.
 
 The Malaysian cars, buses, lorries, police, ambulance, fire engine, helicopter, planes and balloons,
-and the buildings, people, trees, trains, rooms, food pictures, signs and sound effects: made for this game in code.
+and the buildings, people, trees, trains, rooms, food pictures, signs and most sound effects: made for this game in code.
 Perodoa, Protong, AsiaAir and Air Malaysia are jokes made for this game, which has no connection to any real company.
 Shop names, product names, billboards and people are made up.
 
 Radio songs: lyrics and briefs written for this game, performed by the ACE-Step 1.5 music model (MIT License).
 Car horn: made in code after "Car Horn.wav" by Jan Ruttner (15HPanska_Ruttner_Jan), Wikimedia Commons, CC0.
+
+People talking and laughing at the tables (data/talk.js): real recordings from freesound.org, all CC0, shortened and
+set to the same loudness. Talking: "Indoor adult murmur" (couple, small, medium and large group) by SpliceSound.
+Laughing: Reitanna, monosfera, Kalibrk, ecfike, bwav, Dipsyluvspo13, danielsilveira321, Adam_N, stuxer, wrc4all,
+QUARTETOFANTASTICO, rwan0731 and mrmunk. Thank you!
 
 Lettering: Fredoka, copyright 2016 The Fredoka Project Authors, SIL Open Font License 1.1.
 The licence is in fonts/OFL.txt.

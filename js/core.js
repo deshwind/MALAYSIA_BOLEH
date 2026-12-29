@@ -20,7 +20,7 @@ const plen=P=>{let l=0;for(let i=1;i<P.length;i++)l+=hypot(P[i][0]-P[i-1][0],P[i
 class Path{constructor(P){this.P=P;this.S=[0];for(let i=1;i<P.length;i++)this.S.push(this.S[i-1]+hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));this.L=this.S[P.length-1]}
 seg(s){let a=0,b=this.S.length-2;while(a<b){const m=a+b+1>>1;if(this.S[m]<=s)a=m;else b=m-1}return a}
 at(s){s=clamp(s,0,this.L);const i=this.seg(s),a=this.P[i],b=this.P[i+1]||a,l=this.S[i+1]-this.S[i]||1,t=(s-this.S[i])/l;return[mix(a[0],b[0],t),mix(a[1],b[1],t),(b[0]-a[0])/l,(b[1]-a[1])/l]}
-near(x,z,s0=0,s1=1e9){let bd=1e9,bs=0;for(let i=1;i<this.P.length;i++){if(this.S[i]<s0||this.S[i-1]>s1)continue;const[d,t]=segd(x,z,this.P[i-1],this.P[i]);if(d<bd){bd=d;bs=mix(this.S[i-1],this.S[i],t)}}return[bs,bd]}}
+near(x,z,s0=0,s1=1e9){let bd=1e9,bs=0;for(let i=1;i<this.P.length;i++){if(this.S[i]<s0||this.S[i-1]>s1)continue;let[d,t]=segd(x,z,this.P[i-1],this.P[i]),s=mix(this.S[i-1],this.S[i],t);if(s<s0||s>s1){s=clamp(s,s0,s1);const l=(this.S[i]-this.S[i-1])||1,k=(s-this.S[i-1])/l;d=hypot(mix(this.P[i-1][0],this.P[i][0],k)-x,mix(this.P[i-1][1],this.P[i][1],k)-z)}if(d<bd){bd=d;bs=s}}return[bs,bd]}}
 // moves every edge of a polygon inwards by its own distance; returns null when it cannot be done cleanly
 function inset(P,D){const n=P.length,O=[],E=[];for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],l=hypot(b[0]-a[0],b[1]-a[1])||1e-6,dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l,d=typeof D==='number'?D:D[i];E.push([a[0]-dz*d,a[1]+dx*d,dx,dz,l])}
 for(let i=0;i<n;i++){const p=E[(i+n-1)%n],q=E[i],c=p[2]*q[3]-p[3]*q[2];if(abs(c)<.05){const d=typeof D==='number'?D:(D[i]+D[(i+n-1)%n])/2;O.push([P[i][0]-q[3]*d,P[i][1]+q[2]*d]);continue}const t=((q[0]-p[0])*q[3]-(q[1]-p[1])*q[2])/c;O.push([p[0]+p[2]*t,p[1]+p[3]*t])}

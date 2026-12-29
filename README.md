@@ -13,19 +13,22 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 ## What you can do
 
 - **Walk, drive or ride** a motorbike anywhere in the city. Traffic keeps left, and half of it is Perodoa and Protong.
-- **Buy or rent a car** at the two showrooms or on your phone. Pick a colour, then call it whenever you need it.
+- **Buy or rent a car** at the two showrooms or on your phone. Pick a colour, then call it: somebody drives it to you.
+- **Mind the lamp posts.** They fall over, and your car gets dents, broken lights and smoke. A workshop makes it new again.
 - **Drive an ambulance or a fire engine,** and look out for the police: they patrol, and they give out fines.
 - **Pick a mission on the map.** Choose where to start, then jump there, follow the line or take a taxi. Finished story chapters can be played again.
 - **Swim** in the lake, the river and the pools, or wade through the fountains and drip all the way home.
 - **Fly.** Take a helicopter tour or fly it yourself, skydive over KLCC, or ride a hot-air balloon in the morning.
 - **Call a taxi** on your phone. Pick a place on the map, then enjoy the ride or skip it.
-- **Take the monorail or the LRT.** Three lines and 16 stations. Look out of the window, or skip to your stop.
+- **Take the monorail, the LRT or the MRT.** Four lines, on tall legs and under the ground. Choose your stop, then look out of the window or skip the ride.
 - **Go up the towers.** Visit the Skybridge and the top deck of the Twin Towers, the Sky Deck and glass Sky Box of KL Tower, or the glass crown of Merdeka 118, 479 metres up.
 - **Parachute down** from any of the three, and aim for the ring.
-- **Shop and eat** in two malls and more than 1,000 convenience stores. The bread rack alone has 40 things to try.
+- **Walk straight into the shops.** No loading screens: clothes shops, cafes, laundries, salons and more than 1,000 convenience stores. Change your clothes, hair, hat and glasses.
+- **Eat what you buy.** It stays in your hand and gets smaller with every bite. Plates and bowls need a table, and the people at the next one may talk to you.
 - **Sit down at a mamak.** Take a table, order, and the waiter brings it to you while the roti flies and the football plays.
 - **Sleep in a hotel.** Some have a key board and lockers, some have marble and a piano. The front desk also knows what to see in KL.
-- **Open a savings account** at any bank or cash machine. Your money grows a little every day.
+- **Open a savings account** at any bank or cash machine. Your money grows a little every day, and you can send some to a friend.
+- **Make friends.** Say hello, swap numbers, and write to each other. Lost tourists need help too.
 - **Ride the indoor roller coaster** at Kosmik World in Times Square.
 - **Hunt for food.** There are 38 dishes to taste for your food book. The night stalls in Kampung Baru are a good place to start.
 - **Bargain on Petaling Street.** Eight souvenirs, and nobody pays the first price.
@@ -50,7 +53,8 @@ The game picks a picture quality that suits your computer. You can change it und
 | W A S D and mouse | Walk or drive, look around |
 | Shift, Space | Run, jump or handbrake |
 | Up arrow | Open your phone (Esc closes it) |
-| E | Talk, enter, use |
+| E | Talk, use, sit down |
+| Click | Take a bite |
 | F | Get in or out of a car |
 | B | Call your motorbike |
 | C | Camera |
