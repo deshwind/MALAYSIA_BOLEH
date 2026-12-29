@@ -1,9 +1,9 @@
 'use strict';
 // ------------------------------------------------------------------ Bukit Nanas, the forest hill under KL Tower
 // The game itself runs on flat ground. The hill lifts everything that is drawn, so roads, trees, cars and people follow the slope by themselves.
-const Hill={on:false,R:[-1000,-1080,-480,-370],C:2,top:32,A:null,
+const Hill={on:false,R:[-1150,-1080,-480,-270],C:2,top:32,A:null,
 TOP:[[-819,-958],[-778,-952],[-794,-869],[-752,-775],[-702,-712],[-690,-621],[-782,-617],[-868,-545],[-908,-520],[-935,-538],[-932,-566],[-840,-660],[-846,-690],[-868,-725],[-876,-819],[-842,-900]],
-FOOT:[[-996,-955],[-931,-1036],[-794,-1070],[-742,-1066],[-706,-1010],[-668,-945],[-602,-886],[-596,-744],[-508,-636],[-508,-448],[-688,-404],[-875,-381],[-955,-392],[-996,-410]],
+FOOT:[[-996,-955],[-931,-1036],[-794,-1070],[-742,-1066],[-706,-1010],[-668,-945],[-602,-886],[-596,-744],[-508,-636],[-508,-448],[-688,-404],[-875,-381],[-955,-372],[-1020,-330],[-1078,-300],[-1112,-380],[-1124,-470],[-1112,-600],[-1078,-680],[-1092,-780],[-1056,-842],[-1012,-915]],
 dist(P,x,z){let b=1e9;for(let i=0;i<P.length;i++)b=min(b,segd(x,z,P[i],P[(i+1)%P.length])[0]);return b},
 init(d){const[x0,z0,x1,z1]=this.R,C=this.C,w=this.w=(x1-x0)/C+1,h=this.hh=(z1-z0)/C+1,A=this.A=new Float32Array(w*h),n=(x,z)=>sin(x*.061+z*.023)*.5+sin(z*.057-x*.031+2)*.5;
 for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=x0+i*C,z=z0+j*C;if(!inside(this.FOOT,x,z))continue;if(inside(this.TOP,x,z)){A[j*w+i]=this.top;continue}const a=this.dist(this.FOOT,x,z),b=this.dist(this.TOP,x,z),t=a/(a+b||1);A[j*w+i]=max(0,this.top*(t*.25+t*t*(3-2*t)*.75)+n(x,z)*1.7*smooth(0,.3,t)*smooth(1,.75,t))}

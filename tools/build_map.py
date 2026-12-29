@@ -11,7 +11,8 @@ sys.stdout.reconfigure(encoding='utf8');T0=time.time();say=lambda *a:print('%5.1
 J=lambda p:json.load(open(os.path.join(SRC,p),encoding='utf8'))['elements']
 LA,LO=3.1468,101.7110;KX,KZ=111320*math.cos(math.radians(LA)),110574
 g=lambda q:((q['lon']-LO)*KX,-(q['lat']-LA)*KZ)          # metres, x east, z south, the Bukit Bintang crossing is near 27,12
-X0,X1,Z0,Z1=-1000,900,-1500,780;CORE=box(X0,Z0,X1,Z1);EXT=CORE.buffer(45,join_style=2);rnd=random.Random(1957)
+X0,X1,Z0,Z1=-2130,900,-1500,780;OLD=box(-1000,-1500,900,780).buffer(45,join_style=2);  # OLD: the first part of the city, its buildings and streets keep their numbers
+CORE=box(X0,Z0,X1,Z1);EXT=CORE.buffer(45,join_style=2);rnd=random.Random(1957)
 H01=lambda *k:(hash(tuple(round(v*7) for v in k))%99991)/99991
 def polys(s):return[p for p in(s.geoms if hasattr(s,'geoms') else[s]) if p.geom_type=='Polygon' and p.area>.3]
 def lines_(s):return[p for p in(s.geoms if hasattr(s,'geoms') else[s]) if p.geom_type=='LineString' and p.length>.2]
@@ -76,7 +77,7 @@ for e in bld:
                 hh=num(b.get('height')) or num(b.get('building:levels'))*3.5 or h;m0=num(b.get('min_height')) or num(b.get('building:min_level'))*3.5
                 for r in polys(a):L.append((r,max(hh,m0+3),m0,b['building:part'] if b['building:part']!='yes' else k,b.get('name') or n,dict(t,**b)))
         else:L.append((q,max(h,mh+3),mh,k,n,t))
-near=[b for b in L if EXT.contains(b[0].centroid)];far=[b for b in L if not EXT.contains(b[0].centroid)];say('buildings near',len(near),'far',len(far),'roofs',len(roofs))
+near=sorted([b for b in L if EXT.contains(b[0].centroid)],key=lambda b:not OLD.contains(b[0].centroid));far=[b for b in L if not EXT.contains(b[0].centroid)];say('buildings near',len(near),'far',len(far),'roofs',len(roofs))
 # overhead monorail stations stand on posts: roads and pavements carry on underneath
 MS=[g(e.get('center') or (e if 'lat' in e else e['geometry'][0])) for e in rail if e.get('tags',{}).get('railway')=='station' and e['tags'].get('station')=='monorail']
 over=[b for b in near if b[3]=='train_station' and any(math.dist((b[0].centroid.x,b[0].centroid.y),q)<45 for q in MS)];say('stations on posts',len(over));SO=unary_union([b[0].buffer(.02) for b in over])
@@ -101,6 +102,7 @@ for e in roads+[e for e in q1 if e['type']=='way' and e.get('tags',{}).get('high
     if t.get('oneway')=='-1':P=P[::-1];l=LineString(P);one=True
     if lay>0:fly.append((l,w,lay,b,nm));continue
     W.append(dict(l=l,P=P,w=w,n=n,one=one,k=b,link='_link' in k,nm=nm,t=t))
+W.sort(key=lambda w:not w['l'].intersects(OLD))
 RK={'motorway':0,'trunk':0,'primary':0,'secondary':1,'tertiary':2,'residential':3,'unclassified':3,'living_street':4,'service':5}
 raw=unary_union([w['l'].buffer(w['w']/2,quad_segs=6,cap_style=1 if w['k']!='service' else 2) for w in W]);c2=raw.buffer(5,quad_segs=8).buffer(-5,quad_segs=8)
 corner=[p for p in polys(c2.difference(raw)) if p.area<46];carr=unary_union([raw]+[p.buffer(.03) for p in corner]);carr=carr.buffer(.75).buffer(-.75);carr=carr.difference(solid.buffer(.9,join_style=2)).buffer(-.25).buffer(.25).intersection(EXT).simplify(.07)
