@@ -22,7 +22,10 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 - **Take the monorail or the LRT.** Three lines and 16 stations. Look out of the window, or skip to your stop.
 - **Go up the towers.** Visit the Skybridge and the top deck of the Twin Towers, the Sky Deck and glass Sky Box of KL Tower, or the glass crown of Merdeka 118, 479 metres up.
 - **Parachute down** from any of the three, and aim for the ring.
-- **Shop and eat** in two malls and about 480 convenience stores. The bread rack alone has 40 things to try.
+- **Shop and eat** in two malls and more than 1,000 convenience stores. The bread rack alone has 40 things to try.
+- **Sit down at a mamak.** Take a table, order, and the waiter brings it to you while the roti flies and the football plays.
+- **Sleep in a hotel.** Some have a key board and lockers, some have marble and a piano. The front desk also knows what to see in KL.
+- **Open a savings account** at any bank or cash machine. Your money grows a little every day.
 - **Ride the indoor roller coaster** at Kosmik World in Times Square.
 - **Hunt for food.** There are 38 dishes to taste for your food book. The night stalls in Kampung Baru are a good place to start.
 - **Bargain on Petaling Street.** Eight souvenirs, and nobody pays the first price.
