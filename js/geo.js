@@ -2,7 +2,7 @@
 // builds shapes into compact lists of points. Colours are 0-255, the 4th value says what the surface is:
 const SOLID=255,NIGHT=254,GLOW=253,GLASS=252,PAINT=250,PAINT2=249,BLINK=248,TAIL=247;
 class Buf{constructor(T,n){this.T=T;this.a=new T(n);this.n=0}need(k){if(this.n+k>this.a.length){const b=new this.T(max(this.a.length*2,this.n+k));b.set(this.a);this.a=b}}done(){return this.a.slice(0,this.n)}}
-class Geo{constructor(wall){this.P=new Buf(Float32Array,3072);this.N=new Buf(Int8Array,4096);this.C=new Buf(Uint8Array,4096);this.I=new Buf(Uint32Array,4096);this.wall=wall;if(wall)this.U=new Buf(Float32Array,2048);if(wall===true)this.S=new Buf(Uint8Array,4096);this.X=null;this.ao=1;this.k=0;this.bv=.035}
+class Geo{constructor(wall,k=1){this.P=new Buf(Float32Array,3072*k);this.N=new Buf(Int8Array,4096*k);this.C=new Buf(Uint8Array,4096*k);this.I=new Buf(Uint32Array,4096*k);this.wall=wall;if(wall)this.U=new Buf(Float32Array,2048*k);if(wall===true)this.S=new Buf(Uint8Array,4096*k);this.X=null;this.ao=1;this.k=0;this.bv=.035}
 get n(){return this.P.n/3}
 // place what follows at x,y,z, turned by yaw (0 = facing +z), scaled
 at(x,y,z,yaw=0,s=1,sy=s){this.X=[x,y,z,cos(yaw),sin(yaw),s,sy];return this}

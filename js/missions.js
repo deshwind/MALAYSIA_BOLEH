@@ -2,7 +2,7 @@
 // ------------------------------------------------------------------ everything you can do in KL, in one list on the left of the map
 const Quest={wait:null,car:null,
 TABS:['Story','Jobs','Races','Sky','Fun','Cars'],
-AREA:[['Bukit Bintang',30,2],['Jalan Alor',-118,-14],['Twin Towers',50,-1238],['KL Tower',-774,-642],['Times Square',-80,440],['Chinatown',-1507,170],['Merdeka Square',-1916,-128]],
+AREA:[['Bukit Bintang',30,2],['Jalan Alor',-117,-15],['Twin Towers',50,-1238],['KL Tower',-774,-642],['Times Square',-80,440],['Chinatown',-1507,170],['Merdeka Square',-1916,-128],['Kampung Baru',-660,-1692]],
 // starting places for work that can begin anywhere
 any(){const H=World.inside&&World.room.out;return[['Where I am now',H?H[0]:Me.X,H?H[1]:Me.Z,null,1],...this.AREA]},
 hr:h=>{const m=round((h%24)*60),k=floor(m/60);return(k%12||12)+(m%60?':'+String(m%60).padStart(2,'0'):'')+(k<12?' am':' pm')},
@@ -24,9 +24,9 @@ J('top','the Twin Towers',20,'tt',0,361);o[0].at[1]=['Front door',...High.to('tt
 A('Skydive over KLCC','S','#2f8fd0','A small plane takes you up to 800 metres. Fly through the hoops and land in the park.',null,'RM '+Dive.cost,()=>Dive.menu(),{now:'Go now'});
 const f=Food.front(Street.SP.heli,1.9);A('Helicopter','H','#1f4a7c','Take the city tour, or fly it yourself. The lift goes up to the helicopter pad.',[['KL Heli',f[0],f[1]]],'tour or fly yourself',()=>UI.toast('Go in here and take the lift to the roof',3));
 A('Balloon ride','B','#ef7aa6','Float slowly over KLCC Park in a hot-air balloon.',[['KL Sky Club',Loon.CT[0],Loon.CT[1],Loon.CT[2]+PI]],'RM '+Loon.cost,()=>Loon.menu(),{h:[6.6,11.4]})}
-else if(tab==='Fun'){A('Photo hunt','C','#e0a92e','Thirty-five things to photograph all over the city. Each one has a hint.',null,Object.keys(Snap.got).length+' of '+Object.keys(Snap.T).length+' found',()=>Snap.list(),{now:'Open the list',page:1});
+else if(tab==='Fun'){A('Photo hunt','C','#e0a92e','Thirty-eight things to photograph all over the city. Each one has a hint.',null,Object.keys(Snap.got).length+' of '+Object.keys(Snap.T).length+' found',()=>Snap.list(),{now:'Open the list',page:1});
 A('Bargain hunt','M','#c8342a','Eight souvenirs on Petaling Street. Never pay the first price, and try walking away.',[['Petaling Street',-1507,170]],Object.keys(Haggle.got).length+' of '+Object.keys(Haggle.N).length+' souvenirs',()=>UI.toast('Walk up to a stall with bags, caps or watches',3));
-A('Food hunt','N','#e08a1f','Thirty-four Malaysian dishes to find and taste. The book shows you where.',null,Object.keys(Food.book).length+' of '+Object.keys(Dish.D).length+' tasted',()=>Food.list(),{now:'Open the food book',page:1});
+A('Food hunt','N','#e08a1f','Thirty-eight Malaysian dishes to find and taste. The book shows you where.',null,Object.keys(Food.book).length+' of '+Object.keys(Dish.D).length+' tasted',()=>Food.list(),{now:'Open the food book',page:1});
 const p=Land.td;if(p)A('Kosmik World','K','#7b3fa0','An indoor theme park with a roller coaster and claw machines, inside Berjalan Times Square.',[['Berjalan Times Square',p[0]+sin(p.yaw)*2.4,p[1]+cos(p.yaw)*2.4,p.yaw+PI]],'roller coaster and claw machines',()=>UI.toast('Go in through this door',2.6));
 A('Monorail ride','M','#5fb63a','Ride above the traffic and look out of the window, or skip to the end.',this.nearest(Rail.st),Rail.st.length+' stations',()=>UI.toast('Go up to the platform',2.6));
 const L=Under.S.filter(s=>s.x!==undefined);if(L.length)A('LRT ride','L','#e8344e','Under the city from the Twin Towers to Merdeka Square, and on legs along the river.',this.nearest([...L.map(s=>s.name==='Masjid Jamek'?{...s,x:s.x,z:s.z,name:'Masjid Jamek, underground'}:s),...Line.L.flatMap(l=>l.st)]),L.length+Line.L.reduce((n,l)=>n+l.st.length,0)+' stations',()=>UI.toast('Go to the platform',2.6))}

@@ -1,6 +1,6 @@
 // lays out painted parking bays on every bare parking area; the answer goes to data/bays.js
 const o=[],t0=performance.now();await new Promise(r=>{const s=document.createElement('script');s.src='data/map.js?again';s.onload=r;document.head.append(s)});
-const d=MAPD,X0=d.o[0]-45,Z0=d.o[1]-45,R=.5,W=6300,H1=4800,ox=-2180,oz=-1560,M=new Uint8Array(W*H1),ki=d.kinds.indexOf('park');
+const d=MAPD,X0=d.o[0]-45,Z0=d.o[1]-45,R=.5,W=6960,H1=6860,ox=-2180,oz=-2450,M=new Uint8Array(W*H1),ki=d.kinds.indexOf('park');
 const idx=(x,z)=>{const i=Math.floor((x-ox)/R),j=Math.floor((z-oz)/R);return i<0||j<0||i>=W||j>=H1?-1:j*W+i};
 for(const k in d.tiles){const T=d.tiles[k][ki];if(!T)continue;const[i,j]=k.split(',').map(Number),ax=X0+i*d.ts,az=Z0+j*d.ts,[v,ix]=T;for(let a=0;a<ix.length;a+=3){const P=[0,1,2].map(q=>[ax+v[ix[a+q]*2]/100,az+v[ix[a+q]*2+1]/100]),x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),z0=Math.min(...P.map(p=>p[1])),z1=Math.max(...P.map(p=>p[1]));const S=(a,b,x,z)=>(b[0]-a[0])*(z-a[1])-(b[1]-a[1])*(x-a[0]);for(let z=Math.floor(z0/R)*R+R/2;z<z1+R;z+=R)for(let x=Math.floor(x0/R)*R+R/2;x<x1+R;x+=R){const s=[S(P[0],P[1],x,z),S(P[1],P[2],x,z),S(P[2],P[0],x,z)];if(s.every(q=>q>=-.02)||s.every(q=>q<=.02)){const n=idx(x,z);if(n>=0)M[n]=1}}}}
 let area=0;for(let i=0;i<M.length;i++)area+=M[i];o.push('parking area '+(area*R*R|0)+' m2');

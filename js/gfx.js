@@ -31,7 +31,7 @@ const mat=(vs,fs,{air,...o}={},ex={})=>new THREE.RawShaderMaterial(Object.assign
 // what each surface code does with its colour
 const SURF=`vec3 surf(vec4 col,vec3 n,float ao,vec3 p,inout float g){int k=int(col.a*255.+.5);vec3 b=lin(col.rgb);vec3 c;
 if(k==253){g=.55;return b*1.25;}if(k==254){float e=uNight;c=shade(b,n,ao,p);g=e*.6;return mix(c,b*1.5,e);}
-if(k==240||k==239){float e=uNight;vec3 h=k==240?vec3(1.,.97,.9):.45+.55*cos(uTime*.16+vec3(0.,2.1,4.2));c=shade(b,n,ao,p);g=e*.10;return c+b*h*e*(.42+.20*ao)*(.72+.28*abs(n.y));}
+if(k==240||k==239){float e=uNight;vec3 h=k==240?vec3(1.,.97,.9):.45+.55*cos(uTime*.16+(p.x+p.z)*.024+vec3(0.,2.1,4.2));c=shade(b,n,ao,p);g=e*.10;return c+b*h*e*(.42+.20*ao)*(.72+.28*abs(n.y));}
 if(k==248){float e=step(.5,fract(uTime*1.1));g=e*.7;return mix(shade(b*.5,n,ao,p),b*1.6,e);}
 if(k==246){float t=mod(uTime+col.b*30.,30.),q=col.g>.5?mod(t+15.,30.):t;float w=q<12.?2.:q<14.?1.:0.;float on=1.-step(.5,abs(w-floor(col.r*2.+.5)));vec3 h=col.r<.25?vec3(1.,.10,.06):col.r<.75?vec3(1.,.62,.05):vec3(.10,1.,.45);g=on*.7;return mix(shade(h*.10,n,ao,p),h*1.5,on);}
 if(k==252){vec3 v=normalize(p-uCam),r=reflect(v,n);float f=pow(1.-max(dot(-v,n),0.),3.);r.y=abs(r.y)*.9+.05;c=mix(shade(b,n,ao,p),sky(r)*(.80),.16+.42*f);float w=uNight*.0;return c+w;}

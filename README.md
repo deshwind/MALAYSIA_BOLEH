@@ -1,6 +1,6 @@
 # MALAYSIA boleh
 
-An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail lines and buildings stand where they really are, at real size, from KLCC and Bukit Bintang to KL Tower, Chinatown and Merdeka Square.
+An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail lines and buildings stand where they really are, at real size, from KLCC and Bukit Bintang to KL Tower, Chinatown, Merdeka Square, Kampung Baru and TRX.
 
 ![The Twin Towers over KLCC Park](docs/klcc.jpg)
 
@@ -8,6 +8,7 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 |---|---|
 | ![Jalan Alor in the evening](docs/jalan-alor.jpg) | ![The Bukit Bintang crossing](docs/bukit-bintang.jpg) |
 | ![Merdeka Square in the morning](docs/merdeka-square.jpg) | ![The gate of Petaling Street after dark](docs/petaling-street.jpg) |
+| ![Wooden houses in Kampung Baru](docs/kampung-baru.jpg) | ![The Saloma Link at night](docs/saloma-link.jpg) |
 
 ## What you can do
 
@@ -18,14 +19,14 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 - **Swim** in the lake, the river and the pools, or wade through the fountains and drip all the way home.
 - **Fly.** Take a helicopter tour or fly it yourself, skydive over KLCC, or ride a hot-air balloon in the morning.
 - **Call a taxi** on your phone. Pick a place on the map, then enjoy the ride or skip it.
-- **Take the monorail or the LRT.** Three lines and 15 stations. Look out of the window, or skip to your stop.
+- **Take the monorail or the LRT.** Three lines and 16 stations. Look out of the window, or skip to your stop.
 - **Go up the towers.** Visit the Skybridge and the top deck of the Twin Towers, the Sky Deck and glass Sky Box of KL Tower, or the glass crown of Merdeka 118, 479 metres up.
 - **Parachute down** from any of the three, and aim for the ring.
 - **Shop and eat** in two malls and about 480 convenience stores. The bread rack alone has 40 things to try.
 - **Ride the indoor roller coaster** at Kosmik World in Times Square.
-- **Hunt for food.** There are 34 dishes to taste for your food book.
+- **Hunt for food.** There are 38 dishes to taste for your food book. The night stalls in Kampung Baru are a good place to start.
 - **Bargain on Petaling Street.** Eight souvenirs, and nobody pays the first price.
-- **Take photos.** There are 35 to find for the photo hunt.
+- **Take photos.** There are 38 to find for the photo hunt.
 - **Work or race.** Deliver food, drive a taxi, cook at Mak Timah's Stall, or race after dark.
 - **Play the story,** eight chapters about saving Jalan Alor.
 

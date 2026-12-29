@@ -2,7 +2,7 @@
 // ------------------------------------------------------------------ the monorail over Jalan Sultan Ismail, with its stations and trains
 const Rail={Y:9.4,cols:[],trains:[],HO:21,CO:5.2,CS:10.55,BG:3.6,HL:5.4,flip:3,col:'#5fb63a',deep:'#1f7a3a',label:'KL Monorail',roof:'#8e979b',all:[],every(){return Rail.all.flatMap(l=>l.trains)},
 cover(M){const G=new Map();M.forEach((m,i)=>{if(i%3===0){const k=floor(m.x/12)+','+floor(m.z/12);let l=G.get(k);if(!l)G.set(k,l=[]);l.push(m)}});const over=this.over=(x,z,a)=>{for(const s of this.st)for(const[A,B,dx,dz]of s.up||[]){const px=x-B[0],pz=z-B[2],t=clamp(-(px*dx+pz*dz),-3,15);if(hypot(px+dx*t,pz+dz*t)<1.5+a)return true}const i=floor(x/12),j=floor(z/12);for(let p=-1;p<2;p++)for(let q=-1;q<2;q++)for(const m of G.get(i+p+','+(j+q))||[])if(hypot(m.x-x,m.z-z)<(m.no?10.5:m.w+a))return true;return false};City.d.trees=City.d.trees.filter(t=>t[2]===2&&t[3]<70||!over(t[0]/10,t[1]/10,t[2]===2?1:3));City.d.props=City.d.props.filter(p=>p[0]!=='lamp'||!over(p[1]/10,p[2]/10,1.4))},
-init(){const m=City.d.rail.filter(r=>r[0]==='m').map(r=>new Path(dec(r[1])));this.P=m[0];const P=this.P,Y=this.Y,O=City.d.o,inn=(x,z,e=0)=>x>O[0]-e&&x<O[2]+e&&z>O[1]-e&&z<O[3]+e;
+init(){const m=City.d.rail.filter(r=>r[0]==='m').map(r=>new Path(dec(r[1])));this.P=m[0];const P=this.P,Y=this.Y,O=City.d.reg[0],inn=(x,z,e=0)=>x>O[0]-e&&x<O[2]+e&&z>O[1]-e&&z<O[3]+e;
 // both tracks are one long loop: find the other side at each point
 this.other=s=>{let b=null,bd=9;const q=P.at(s);for(const[a,c]of[[0,s-150],[s+150,P.L]]){if(c-a<5)continue;const[t,d]=P.near(q[0],q[1],a,c);if(d<bd){bd=d;b=t}}return b};
 // beams

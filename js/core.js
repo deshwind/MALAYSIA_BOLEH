@@ -7,7 +7,7 @@ const H=(a,b=0,c=0)=>{let h=Math.imul(a|0,374761393)^Math.imul(b|0,668265263)^Ma
 const RND=s=>{s=s|0;const f=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.r=(a,b)=>a+(b-a)*f();f.i=(a,b)=>floor(a+(b-a+1)*f());f.p=l=>l[floor(f()*l.length)];return f};
 const pick=(l,h)=>l[floor(h*l.length)%l.length],$=s=>document.querySelector(s);
 const dec=(a,m=10,o=0)=>{let x=a[o],z=a[o+1];const Q=[[x/m,z/m]];for(let i=o+2;i<a.length;i+=2){x+=a[i];z+=a[i+1];Q.push([x/m,z/m])}return Q};
-const rgb=h=>typeof h==='number'?[h>>16&255,h>>8&255,h&255]:h[0]==='#'?(h=h.length===4?h.replace(/#(.)(.)(.)/,'#$1$1$2$2$3$3'):h,[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]):h;
+const RGBC=new Map(),rgb=h=>{if(typeof h!=='string')return rgb0(h);let c=RGBC.get(h);if(!c)RGBC.set(h,c=Object.freeze(rgb0(h)));return c},rgb0=h=>typeof h==='number'?[h>>16&255,h>>8&255,h&255]:h[0]==='#'?(h=h.length===4?h.replace(/#(.)(.)(.)/,'#$1$1$2$2$3$3'):h,[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]):h;
 const cmix=(a,b,t)=>{a=rgb(a);b=rgb(b);return[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)]},cmul=(a,k)=>{a=rgb(a);return[min(255,a[0]*k),min(255,a[1]*k),min(255,a[2]*k)]};
 const css=c=>typeof c==='string'?c:(c=rgb(c),`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`);
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};

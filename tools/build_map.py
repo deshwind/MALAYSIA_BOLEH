@@ -11,8 +11,10 @@ sys.stdout.reconfigure(encoding='utf8');T0=time.time();say=lambda *a:print('%5.1
 J=lambda p:json.load(open(os.path.join(SRC,p),encoding='utf8'))['elements']
 LA,LO=3.1468,101.7110;KX,KZ=111320*math.cos(math.radians(LA)),110574
 g=lambda q:((q['lon']-LO)*KX,-(q['lat']-LA)*KZ)          # metres, x east, z south, the Bukit Bintang crossing is near 27,12
-X0,X1,Z0,Z1=-2130,900,-1500,780;OLD=box(-1000,-1500,900,780).buffer(45,join_style=2);  # OLD: the first part of the city, its buildings and streets keep their numbers
-CORE=box(X0,Z0,X1,Z1);EXT=CORE.buffer(45,join_style=2);rnd=random.Random(1957)
+REG=[[-2130,-1500,900,780],[-1160,-2400,260,-1400],[840,40,1270,960]]  # the city is made of these boxes: the main part, Kampung Baru, and TRX in the east
+X0,X1,Z0,Z1=min(r[0] for r in REG),max(r[2] for r in REG),min(r[1] for r in REG),max(r[3] for r in REG)
+OLD=box(-1000,-1500,900,780).buffer(45,join_style=2);OLD2=box(*REG[0]).buffer(45,join_style=2);AGE=lambda g:0 if OLD.contains(g) else 1 if OLD2.contains(g) else 2  # older parts first, so that buildings and streets keep their numbers
+CORE=unary_union([box(*r) for r in REG]);EXT=unary_union([box(*r).buffer(45,join_style=2) for r in REG]);shapely.prepare(CORE);shapely.prepare(EXT);rnd=random.Random(1957)
 H01=lambda *k:(hash(tuple(round(v*7) for v in k))%99991)/99991
 def polys(s):return[p for p in(s.geoms if hasattr(s,'geoms') else[s]) if p.geom_type=='Polygon' and p.area>.3]
 def lines_(s):return[p for p in(s.geoms if hasattr(s,'geoms') else[s]) if p.geom_type=='LineString' and p.length>.2]
@@ -33,10 +35,17 @@ seen={e['id'] for e in roads if e['type']=='way'}
 
 # ------------------------------------------------------------------ buildings
 SKIPB={'roof','shed','service','shack','kiosk','ruins','construction','bridge','tent','cabin','static_caravan'};L=[];roofs=[]
+KAMP=Polygon([(-886,-2262),(150,-2262),(215,-2180),(215,-1990),(-120,-1770),(-420,-1590),(-600,-1552),(-886,-1552)]);shapely.prepare(KAMP)
+VKIND={'yes','house','detached','terrace','semidetached_house','bungalow','residential','retail','commercial','apartments'}
+SPOT=[g(e.get('center') or e) for e in poi if ('lat' in e or 'center' in e) and ('shop' in e.get('tags',{}) or e.get('tags',{}).get('amenity') in('restaurant','cafe','fast_food','food_court','bank','clinic','pharmacy','bar') or e.get('tags',{}).get('tourism')=='hotel')]
+SPOT=[Point(q) for q in SPOT if KAMP.contains(Point(q))];SPT=STRtree(SPOT) if SPOT else None
+def village(p,k,t):  # a wooden house of the village: small, and nobody sells anything in it
+    return k in VKIND and k not in('retail','commercial') and p.area<330 and p.area>26 and num(t.get('building:levels'))<3 and not num(t.get('height')) and KAMP.contains(p.centroid) and not (SPT is not None and len(SPT.query(p.buffer(3.5),predicate='intersects')))
 def height(t,a,x,z):
     h=num(t.get('height')) or (num(t.get('building:levels'))+num(t.get('roof:levels'))*.6)*3.5
     if h:return h
     k=t.get('building','yes');r=H01(x,z)
+    if k in VKIND and KAMP.contains(Point(x,z)):return 7.4 if a<330 else 7.9 if a<620 else 11.2+r*3
     if k in('house','detached','terrace','semidetached_house','bungalow'):return 7+r*2
     if k in('mosque','church','temple','chapel'):return 11+r*4
     if k in('apartments','residential','condominium'):return 46+r*46 if a>420 else 17+r*8
@@ -77,7 +86,7 @@ for e in bld:
                 hh=num(b.get('height')) or num(b.get('building:levels'))*3.5 or h;m0=num(b.get('min_height')) or num(b.get('building:min_level'))*3.5
                 for r in polys(a):L.append((r,max(hh,m0+3),m0,b['building:part'] if b['building:part']!='yes' else k,b.get('name') or n,dict(t,**b)))
         else:L.append((q,max(h,mh+3),mh,k,n,t))
-near=sorted([b for b in L if EXT.contains(b[0].centroid)],key=lambda b:not OLD.contains(b[0].centroid));far=[b for b in L if not EXT.contains(b[0].centroid)];say('buildings near',len(near),'far',len(far),'roofs',len(roofs))
+near=sorted([b for b in L if EXT.contains(b[0].centroid)],key=lambda b:AGE(b[0].centroid));far=[b for b in L if not EXT.contains(b[0].centroid)];say('buildings near',len(near),'far',len(far),'roofs',len(roofs))
 # overhead monorail stations stand on posts: roads and pavements carry on underneath
 MS=[g(e.get('center') or (e if 'lat' in e else e['geometry'][0])) for e in rail if e.get('tags',{}).get('railway')=='station' and e['tags'].get('station')=='monorail']
 over=[b for b in near if b[3]=='train_station' and any(math.dist((b[0].centroid.x,b[0].centroid.y),q)<45 for q in MS)];say('stations on posts',len(over));SO=unary_union([b[0].buffer(.02) for b in over])
@@ -102,7 +111,7 @@ for e in roads+[e for e in q1 if e['type']=='way' and e.get('tags',{}).get('high
     if t.get('oneway')=='-1':P=P[::-1];l=LineString(P);one=True
     if lay>0:fly.append((l,w,lay,b,nm));continue
     W.append(dict(l=l,P=P,w=w,n=n,one=one,k=b,link='_link' in k,nm=nm,t=t))
-W.sort(key=lambda w:not w['l'].intersects(OLD))
+W.sort(key=lambda w:0 if w['l'].intersects(OLD) else 1 if w['l'].intersects(OLD2) else 2)
 RK={'motorway':0,'trunk':0,'primary':0,'secondary':1,'tertiary':2,'residential':3,'unclassified':3,'living_street':4,'service':5}
 raw=unary_union([w['l'].buffer(w['w']/2,quad_segs=6,cap_style=1 if w['k']!='service' else 2) for w in W]);c2=raw.buffer(5,quad_segs=8).buffer(-5,quad_segs=8)
 corner=[p for p in polys(c2.difference(raw)) if p.area<46];carr=unary_union([raw]+[p.buffer(.03) for p in corner]);carr=carr.buffer(.75).buffer(-.75);carr=carr.difference(solid.buffer(.9,join_style=2)).buffer(-.25).buffer(.25).intersection(EXT).simplify(.07)
@@ -129,6 +138,10 @@ for e in nat:
     if e.get('tags',{}).get('waterway')=='river' and e['type']=='way':
         l=LineString([g(q) for q in e['geometry']])
         if l.intersects(EXT):G['water'].append(l.buffer(9))
+VH=[b[0] for b in near if b[2]<1 and village(b[0],b[3],b[5])];VID={(round(p.centroid.x,1),round(p.centroid.y,1)) for p in VH};say('village houses',len(VH))
+if VH:
+    shopsV=unary_union([b[0].buffer(3.4,join_style=2) for b in near if KAMP.distance(b[0])<20 and (round(b[0].centroid.x,1),round(b[0].centroid.y,1)) not in VID])
+    G['grass'].append(unary_union([p.buffer(6.5,join_style=2) for p in VH]).difference(shopsV).difference(raw.buffer(2.3)).buffer(-.7).buffer(.7))
 used=unary_union([carr,solid]);cov={}
 up=[p for p in G['pool'] if SB.contains(p)];G['pool']=[p for p in G['pool'] if not SB.contains(p)]
 for k in('pool','water','pitch','wood','grass','park','dirt'):
@@ -256,7 +269,7 @@ for i,(p,h,mh,k,n,t) in enumerate(near):
                 if carr.contains(q) or pedU.contains(q):f=round(d*10);break
             if f:FE.append((i,j,LineString([a,b]),d))
         fr.append(f)
-    B.append([p,h,mh,k,n,t,R,fr])
+    B.append([p,h,mh,k,n,t,R,fr,(round(near[i][0].centroid.x,1),round(near[i][0].centroid.y,1)) in VID])
 FT=STRtree([f[2] for f in FE]);SH=[];kinds=collections.Counter()
 for e in poi:
     t=e['tags'];c=e.get('center') or e
@@ -270,7 +283,8 @@ for e in poi:
 say('fronts',len(FE),'places',len(SH))
 KIND={'apartments':'apt','residential':'apt','hotel':'hotel','office':'office','retail':'mall','parking':'park','garages':'park','house':'house','detached':'house','terrace':'house','bungalow':'house','mosque':'mosque','church':'church','chapel':'church','temple':'temple','school':'school','university':'school','train_station':'station','hospital':'office'}
 def style(b):
-    p,h,mh,k,n,t,R,fr=b;a=p.area;r=H01(p.centroid.x,p.centroid.y);s=KIND.get(k)
+    p,h,mh,k,n,t,R,fr=b[:8];a=p.area;r=H01(p.centroid.x,p.centroid.y);s=KIND.get(k)
+    if b[8]:return 'kampung'
     if s=='mall' and (a<900 or h<9):s=None
     if s=='apt' and h<20:s='shop'
     if s=='house' and h>14:s='shop'
@@ -312,7 +326,11 @@ for k,dn in(('wood',.022),('grass',.0062)):
         a,b,c,d=p.bounds;shapely.prepare(p)
         for _ in range(int((c-a)*(d-b)*dn)):
             x,z=rnd.uniform(a,c),rnd.uniform(b,d)
-            if p.contains(Point(x,z)):tree(x,z,rnd.choice((0,0,3,2) if k=='wood' else (0,2,2,1)),3 if k=='wood' else 5)
+            if p.contains(Point(x,z)):tree(x,z,rnd.choice((0,0,3,2) if k=='wood' else (1,1,1,0,2) if KAMP.contains(Point(x,z)) else (0,2,2,1)),3 if k=='wood' else 5)
+        if k=='grass' and p.intersects(KAMP):
+            for _ in range(int(p.intersection(KAMP).area/90)):
+                x,z=rnd.uniform(a,c),rnd.uniform(b,d)
+                if p.contains(Point(x,z)) and free.contains(Point(x,z).buffer(1.3)):tree(x,z,rnd.choice((1,1,1,0,2,2)),4.4)
 WETP=unary_union([LAKE.buffer(1.2),PADDLE.buffer(1),FP.buffer(.5)]);shapely.prepare(WETP);cutn=0
 for t in T:  # a tree that would stand in the water or on a path keeps its place in the list with size 0
     if WETP.contains(Point(t[0]/10,t[1]/10)):t[3]=0;cutn+=1
@@ -386,9 +404,17 @@ for p,h,mh,k,n,t in far:
     q=p.simplify(1.6)
     if q.geom_type!='Polygon' or q.area<30:continue
     FL.append([round(h),1 if k in('apartments','hotel','residential') else 0]+pl(list(q.exterior.coords),2))
+FR=[];FZ=CORE.buffer(1500)
+for e in roads:
+    t=e.get('tags',{});k=t.get('highway','').replace('_link','')
+    if e['type']!='way' or k not in('motorway','trunk','primary','secondary','tertiary','residential','unclassified') or t.get('tunnel') or num(t.get('layer'))<0:continue
+    l=LineString([g(q) for q in e['geometry']]).intersection(FZ).difference(EXT.buffer(-1))
+    for q in lines_(l):
+        if q.length>14:FR.append([round(((int(num(t.get('lanes'))) or (1 if t.get('oneway')=='yes' else 2))*LW.get(k,3.1)+.7)*10),{'motorway':0,'trunk':0,'primary':0,'secondary':1,'tertiary':1}.get(k,2)]+pl(q.simplify(1.2),2))
+say('streets outside',len(FR),sum(len(r)//2-1 for r in FR))
 RF=[[round(h*10),pl(list(shapely.geometry.polygon.orient(p.simplify(.2),1).exterior.coords))] for p,h,n in roofs]
 UP=[pl(list(p.simplify(.2).exterior.coords)) for q in up for p in polys(q)]
-M=dict(o=[X0,Z0,X1,Z1],ts=TS,kinds=KN,tiles=tiles,kerb=kerb,names=names,nodes=[[round(a*10),round(b*10)] for a,b in pos],sig=sorted(sigs),edges=edges,mark=mark,cross=[[round(a*10),round(b*10),round(c*1000),round(d*10),e] for a,b,c,d,e in cross if CORE.contains(Point(a,b))],stop=stop,b=bout,shops=SH,trees=T,props=P,walk=[pl(r) for r in rings if r.length>9],fw=FW,fly=[[round(w*10),l2,NI.get(n,-1),pl(l)] for l,w,l2,b,n in fly],rail=RL,stn=SN,far=FL,roofs=RF,pools=UP,lakes=[[pl(shapely.geometry.polygon.orient(p,1).exterior,20)]+[pl(i,20) for i in p.interiors if Polygon(i).area>4] for p in polys(LAKE)+polys(PADDLE) if p.area>6])
+M=dict(o=[X0,Z0,X1,Z1],reg=REG,froad=FR,ts=TS,kinds=KN,tiles=tiles,kerb=kerb,names=names,nodes=[[round(a*10),round(b*10)] for a,b in pos],sig=sorted(sigs),edges=edges,mark=mark,cross=[[round(a*10),round(b*10),round(c*1000),round(d*10),e] for a,b,c,d,e in cross if CORE.contains(Point(a,b))],stop=stop,b=bout,shops=SH,trees=T,props=P,walk=[pl(r) for r in rings if r.length>9],fw=FW,fly=[[round(w*10),l2,NI.get(n,-1),pl(l)] for l,w,l2,b,n in fly],rail=RL,stn=SN,far=FL,roofs=RF,pools=UP,lakes=[[pl(shapely.geometry.polygon.orient(p,1).exterior,20)]+[pl(i,20) for i in p.interiors if Polygon(i).area>4] for p in polys(LAKE)+polys(PADDLE) if p.area>6])
 s=json.dumps(M,separators=(',',':'),ensure_ascii=False);open(os.path.join(OUT,'map.js'),'w',encoding='utf8',newline='\n').write('MAP('+s+');\n');say('written',round(len(s)/1e6,2),'MB',collections.Counter(b[0] for b in bout))
 for k in M:
     n=len(json.dumps(M[k],separators=(',',':'),ensure_ascii=False))
