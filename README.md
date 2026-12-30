@@ -14,6 +14,7 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 
 - **Walk, drive or ride** a motorbike anywhere in the city. Traffic keeps left, and half of it is Perodoa and Protong.
 - **Get stuck in a real KL traffic jam.** The big roads fill up in the rush hour and in the rain. Ride a motorbike between the cars, look for green, orange and red roads on the map, or help a driver whose car broke down.
+- **Watch the sky.** Some afternoon storms are big enough to flood the streets for an hour or two. Drive slowly, or help push a stuck car.
 - **Buy or rent a car** at the two showrooms or on your phone. Pick a colour, then call it: somebody drives it to you.
 - **Mind the lamp posts.** They fall over, and your car gets dents, broken lights and smoke. A workshop makes it new again.
 - **Drive an ambulance or a fire engine,** and look out for the police: they patrol, and they give out fines.
@@ -33,10 +34,12 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 - **Make friends.** Say hello, swap numbers, and write to each other. Lost tourists need help too.
 - **Ride the indoor roller coaster** at Kosmik World in Times Square.
 - **Hunt for food.** There are 38 dishes to taste for your food book. The night stalls in Kampung Baru are a good place to start.
+- **Eat your way through the night market.** The stalls go up on Lorong TAR every Saturday, and in Kampung Baru every Wednesday and Sunday.
+- **Celebrate.** Every fifth day is a festival: Chinese New Year, Hari Raya, Merdeka Day, Deepavali or Christmas. Lights on every lamp post, a show, free food and fireworks.
 - **Bargain on Petaling Street.** Eight souvenirs, and nobody pays the first price.
 - **Take photos.** There are 38 to find for the photo hunt.
-- **Work or race.** Deliver food, drive a taxi, cook at Mak Timah's Stall, or race after dark.
-- **Play the story,** eight chapters about saving Jalan Alor.
+- **Work or race.** Deliver food, drive a taxi, cook at Mak Timah's Stall, or race after dark. Every race starts under a chequered arch: talk to the marshal in the yellow ring.
+- **Play the story,** twelve chapters. First save Jalan Alor from a very shiny mall, then bring the whole city to one table.
 
 | | |
 |---|---|
