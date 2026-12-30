@@ -1,6 +1,6 @@
 'use strict';
 // ------------------------------------------------------------------ convenience stores: every open one can be walked into. Bread, drinks, snacks and a cashier
-const RMS=n=>Number.isInteger(n)?''+n:n.toFixed(2);
+const RMS=n=>Number.isInteger(n)?(''+n).replace(/\B(?=(\d{3})+$)/g,','):n.toFixed(2);
 // small paintings, 100 x 100, see-through around the edge so they can stand on a shelf
 const Pack={
 em:{

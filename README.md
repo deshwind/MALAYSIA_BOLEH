@@ -38,13 +38,17 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 - **Celebrate.** Every fifth day is a festival: Chinese New Year, Hari Raya, Merdeka Day, Deepavali or Christmas. Lights on every lamp post, a show, free food and fireworks.
 - **Bargain on Petaling Street.** Eight souvenirs, and nobody pays the first price.
 - **Take photos.** There are 38 to find for the photo hunt.
-- **Work or race.** Deliver food, drive a taxi, cook at Mak Timah's Stall, or race after dark. Every race starts under a chequered arch: talk to the marshal in the yellow ring.
-- **Play the story,** twelve chapters. First save Jalan Alor from a very shiny mall, then bring the whole city to one table.
+- **Work or race.** Deliver food, bring lunch to the offices, drive a taxi, cook at Mak Timah's Stall, or race after dark. Do a job often and you get a promotion, and each promotion pays more. Every race starts under a chequered arch: talk to the marshal in the yellow ring.
+- **Play the story,** eighteen chapters. First save Jalan Alor from a very shiny mall, then bring the whole city to one table. After that, turn one stall into a business. Every chapter pays more than the one before.
+- **Run your own food stalls.** Choose the place, choose the cook, and collect the money on your phone. One of the stalls arrives by helicopter, and you are the pilot.
+- **Open a real restaurant.** Find investors on level 40, pick the colour, cut the ribbon, and stop by whenever you want to help behind the counter.
+- **Spend it.** Buy a sports car, or a flat on floor 38 with a view of the towers.
 
 | | |
 |---|---|
 | ![Parachuting over KLCC Park](docs/parachute.jpg) | ![Balloons over KLCC Park in the morning](docs/balloons.jpg) |
 | ![Inside The Eksceng at TRX](docs/eksceng.jpg) | ![The park on the roof of The Eksceng](docs/eksceng-park.jpg) |
+| ![Opening night at Mak Timah's Kitchen](docs/kitchen.jpg) | ![Flying a food stall over the city](docs/flying-stall.jpg) |
 
 ## How to play
 
