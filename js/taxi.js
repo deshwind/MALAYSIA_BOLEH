@@ -25,9 +25,10 @@ call(){const q=this.q,[e,d,s]=q.A;let b=null;for(const m of[85,115,150]){b=this.
 // goes back along the road from the stop, so the taxi has somewhere to come from
 back(e,d,s,m){const R=[[e,d]];for(let n=0;n<8;n++){const t0=Cars.trim(e,d>0?e.a:e.b)+2;if(s-m>=t0)return{e,d,s:s-m,R};m-=s;const at=d>0?e.a:e.b;let b=null,bt=1.9;for(const f of Cars.N[at].e){if(f===e||f.a===f.b)continue;const o=f.b===at?1:-1;if(o<0&&f.one)continue;const x=this.exits(f,o).find(q=>q[0]===e&&q[1]===d);if(x&&abs(x[2])<bt){bt=abs(x[2]);b=[f,o]}}if(!b||m<6)return{e,d,s:min(s,t0),R};[e,d]=b;s=e.p.L-Cars.trim(e,d>0?e.b:e.a)-1;R.unshift([e,d])}return{e,d,s:Cars.trim(e,d>0?e.a:e.b)+2,R}},
 // the next road for this taxi (asked by the traffic when it reaches a junction)
-next(c){const i=c.ri===undefined?0:c.ri+1;c.ri=i;const n=c.R[i+1];if(!n){c.nx=null;return}const x=this.exits(c.e,c.d).find(q=>q[0]===n[0]&&q[1]===n[1]),t=x?x[2]:0,m=Cars.lanes(n[0],n[1]),nn=c.R[i+2],S=c.stop;c.nx=n[0];c.nd=n[1];c.tn=t;let l=0;if(nn&&!(S&&S[0]===n[0]&&S[1]===n[1])){const y=this.exits(n[0],n[1]).find(q=>q[0]===nn[0]&&q[1]===nn[1]),u=y?y[2]:0;l=u>.5?0:u<-.5?m-1:min(m-1,c.l)}c.nl=l},
+next(c){const i=c.ri===undefined?0:c.ri+1;c.ri=i;const q=this.peek(c,i,c.l,c.e,c.d);if(!q){c.nx=null;return}[c.nx,c.nd,c.tn,c.nl]=q},
+peek(c,i,l0,e,d){const n=c.R[i+1],m0=c.R[i];if(!n||!m0)return null;const x=this.exits(m0[0],m0[1]).find(q=>q[0]===n[0]&&q[1]===n[1]),t=x?x[2]:0,m=Cars.lanes(n[0],n[1]),nn=c.R[i+2],S=c.stop;let l=0;if(nn&&!(S&&S[0]===n[0]&&S[1]===n[1])){const y=this.exits(n[0],n[1]).find(q=>q[0]===nn[0]&&q[1]===nn[1]),u=y?y[2]:0;l=u>.5?0:u<-.5?m-1:min(m-1,l0)}return[n[0],n[1],t,l]},
 // put the taxi exactly at a stop
-set(c,[e,d,s]){if(c.lk){const o=Cars.N[c.lk.n].on,j=o.indexOf(c);if(j>=0)o.splice(j,1);c.lk=null}c.e=e;c.d=d;c.l=0;c.s=s;c.v=0;c.pl=null;const p=Cars.pos(e,d,0,s);c.x=p[0];c.z=p[1];c.y=atan2(p[2],p[3])},
+set(c,[e,d,s]){if(c.lk){const o=Cars.N[c.lk.n].on,j=o.indexOf(c);if(j>=0)o.splice(j,1);c.lk=null}c.e=e;c.d=d;c.l=0;c.s=s;c.v=0;c.C=null;c.wy=null;c.pn=null;const p=Cars.pos(e,d,0,s);c.x=p[0];c.z=p[1];c.y=atan2(p[2],p[3])},
 free(c){if(!c)return;c.cab=0;c.lockd=0;c.hold=0;c.hide=0;c.stop=null;Cars.pickNext(c)},
 clear(){const c=this.c;if(this.st==='ride'){Me.rider=null;Me.eye=null;Me.mode='foot';Me.p.hide=false;Sound.engine(false)}if(this.m)Gfx.show(this.m,false);this.man(false);this.st='';this.c=null;UI.unpin('cab');if(c&&Cars.list.includes(c))this.free(c)},
 // ---- every moment
@@ -53,7 +54,7 @@ const cp=cos(Me.cp),sp=sin(Me.cp),fx=sin(Me.cy)*cp,fz=cos(Me.cy)*cp;if(inn){cons
 // ---- the end of the trip
 done(){const c=this.c,q=this.q,g=q.to[4];this.man(false);if(this.m)Gfx.show(this.m,false);Me.rider=null;Me.eye=null;Me.mode='foot';Me.p.hide=false;Me.p.pose='walk';Me.fov=0;Me.put(g[0],g[1],c.y+.35);Me.cp=.1;Sound.engine(false);Sound.door();this.st='';this.c=null;c.hide=0;c.hold=1;setTimeout(()=>this.free(c),2600);if(this.old&&this.old[1]){Nav.go(...this.old[0],this.old[1])}else if(hypot(q.x-g[0],q.z-g[1])>16)Nav.go(q.x,q.z,q.name);else Nav.clear();this.old=null;UI.banner(q.name,'You have arrived',2.6);Game.on('arrive',q)},
 // everything around the new place wakes up while the screen is dark
-wake(){Me.update(0);View.set();Street.all(Me.X,Me.Z);Folk.fill(Me.X,Me.Z);Cars.nt=0;Cars.update(.02,Me.X,Me.Z);for(let i=0;i<120&&Cars.list.length<Cars.want*.9;i++)Cars.spawn(Me.X,Me.Z,16,260,1)},
+wake(){Jam.clear();Me.update(0);View.set();Street.all(Me.X,Me.Z);Folk.fill(Me.X,Me.Z);Cars.nt=0;Cars.update(.02,Me.X,Me.Z);for(let i=0;i<300&&Cars.list.length<Cars.goal()*.9;i++)Cars.spawn(Me.X,Me.Z,16,260,1)},
 async skip(){const c=this.c,q=this.q;Game.go('fade');await UI.fade(1);if(this.st==='ride'){Sky.hour+=hypot(c.x-q.x,c.z-q.z)*1.3/9*Sky.rate;if(!Cars.list.includes(c)){Cars.list.push(c);c.dead=0}this.set(c,q.to);c.stop=q.to;c.hold=1;this.done();this.wake()}Game.go('play');In.grab();await UI.fade(0)},
 async quick(){const q=this.q;Game.go('fade');Sound.door();await UI.fade(1);Game.pay(-q.fare);Sky.hour+=(q.L/9+20)*Sky.rate;const c=this.c=this.car(...q.to.slice(0,3));c.stop=q.to;c.hold=1;c.v=0;this.old=[Nav.to,Nav.goal];this.done();this.wake();Game.go('play');In.grab();await UI.fade(0);Game.on('cab')},
 // ---- the inside of the taxi, seen from the back seat; local z is forward, x is to the left

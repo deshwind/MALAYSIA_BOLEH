@@ -71,4 +71,4 @@ tune(i,show=true){if(!this.a)return;if(this.st>=0){this.at[this.st]={k:this.k,t:
 load(t,show=true){const s=this.ST[this.st],id=s[2][this.k%s[2].length];this.a.src='audio/'+id+'.ogg';this.a.onloadedmetadata=()=>{try{this.a.currentTime=min(t,this.a.duration-8)}catch(e){}};this.a.play().catch(()=>{});this.on=1;this.gain=1;this.level();show&&UI.radio(s[0]+'  '+s[1],SONGS[id][0]+' · '+SONGS[id][1])},
 next(){if(this.st<0)return;this.k++;this.load(0)},cycle(){this.tune(this.st>=4?-1:this.st+1)},
 quiet(v){if(v){if(this.auto&&this.st>=0){this.fav=this.st;this.tune(-1,false)}}else if(this.st<0){this.tune(this.fav);this.auto=true}},
-update(dt){if(!this.a||this.st<0)return;const g=Game.paused?.25:World.inside?.4:1;if(abs(g-this.gain)>.01){this.gain=damp(this.gain,g,4,dt);this.level()}}};
+update(dt){if(!this.a||this.st<0)return;this.duck=max(0,(this.duck||0)-dt);const g=Game.paused?.25:World.inside?.4:this.duck>0?.3:1;if(abs(g-this.gain)>.01){this.gain=damp(this.gain,g,4,dt);this.level()}}};

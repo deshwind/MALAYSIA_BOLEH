@@ -13,6 +13,7 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 ## What you can do
 
 - **Walk, drive or ride** a motorbike anywhere in the city. Traffic keeps left, and half of it is Perodoa and Protong.
+- **Get stuck in a real KL traffic jam.** The big roads fill up in the rush hour and in the rain. Ride a motorbike between the cars, look for green, orange and red roads on the map, or help a driver whose car broke down.
 - **Buy or rent a car** at the two showrooms or on your phone. Pick a colour, then call it: somebody drives it to you.
 - **Mind the lamp posts.** They fall over, and your car gets dents, broken lights and smoke. A workshop makes it new again.
 - **Drive an ambulance or a fire engine,** and look out for the police: they patrol, and they give out fines.
@@ -66,7 +67,7 @@ The game picks a picture quality that suits your computer. You can change it und
 | Space, Shift | Helicopter up and down |
 | Esc | Pause |
 
-An Xbox-style controller also works. Your progress is saved on your own computer.
+An Xbox-style controller also works. Your progress is saved on your own computer. The game also keeps older saves with a picture, so you can go back.
 
 ## Good to know
 
