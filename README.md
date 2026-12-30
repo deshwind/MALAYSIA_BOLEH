@@ -21,6 +21,7 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 - **Fly.** Take a helicopter tour or fly it yourself, skydive over KLCC, or ride a hot-air balloon in the morning.
 - **Call a taxi** on your phone. Pick a place on the map, then enjoy the ride or skip it.
 - **Take the monorail, the LRT or the MRT.** Four lines, on tall legs and under the ground. Choose your stop, then look out of the window or skip the ride.
+- **Spend a day at The Eksceng.** Three floors of shops under a leaf-shaped glass roof at TRX, and a whole park on top: a lawn with picnics and a kite, water that jumps out of the floor, a pond, a walk between the trees and a deck with a view of all the towers.
 - **Go up the towers.** Visit the Skybridge and the top deck of the Twin Towers, the Sky Deck and glass Sky Box of KL Tower, or the glass crown of Merdeka 118, 479 metres up.
 - **Parachute down** from any of the three, and aim for the ring.
 - **Walk straight into the shops.** No loading screens: clothes shops, cafes, laundries, salons and more than 1,000 convenience stores. Change your clothes, hair, hat and glasses.
@@ -39,6 +40,7 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 | | |
 |---|---|
 | ![Parachuting over KLCC Park](docs/parachute.jpg) | ![Balloons over KLCC Park in the morning](docs/balloons.jpg) |
+| ![Inside The Eksceng at TRX](docs/eksceng.jpg) | ![The park on the roof of The Eksceng](docs/eksceng-park.jpg) |
 
 ## How to play
 

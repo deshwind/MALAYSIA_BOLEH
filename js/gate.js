@@ -2,7 +2,7 @@
 // ------------------------------------------------------------------ the doors of big places: glass doors that slide open when you come near, with the room to be seen behind them. You simply walk in
 const Gate={W:.7,P:[],U:new Map(),TX:{},t:0,
 // size in metres of the pictures in data/doors.js
-SZ:{pasar:[5.4,3.3],pav:[9,3.3],suria:[9,3.3],kosmik:[9,3.3],hotel:[4.4,2.7],inn:[5.4,3.3],tower:[5.4,3.3],bank:[4.4,2.7],mamak:[7,2.7],per:[6.4,2.7],pro:[6.4,2.7],mart:[4.4,2.7]},
+SZ:{pasar:[5.4,3.3],pav:[9,3.3],suria:[9,3.3],kosmik:[9,3.3],hotel:[4.4,2.7],inn:[5.4,3.3],tower:[5.4,3.3],bank:[4.4,2.7],mamak:[7,2.7],per:[6.4,2.7],pro:[6.4,2.7],mart:[4.4,2.7],eks:[6.4,3.45],ekp:[6.4,3.3]},
 mat(k){let m=this.TX[k];if(m)return m;const c=cv(4,4),x=c.getContext('2d');x.fillStyle='#ffe9bd';x.fillRect(0,0,4,4);const t=new THREE.CanvasTexture(c);t.anisotropy=Gfx.ani;const im=new Image();im.onload=()=>{const q=cv(im.width,im.height);q.getContext('2d').drawImage(im,0,0);t.image=q;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.needsUpdate=true};im.src=DOORPIC[k]||DOORPIC.hotel;return this.TX[k]=M.sign({uT:u(t)})},
 // o: x,z the middle of the wall, yaw which way it looks, w,h the opening, y the floor, k the picture, open: no glass, bare: nothing to build
 add(o){o=Object.assign({y:0,op:0,q:0},o);o.s=sin(o.yaw);o.c=cos(o.yaw);o.ow=o.open?o.w:min(o.w*.56,4.4);o.hw=o.ow/2+.28;this.P.push(o);return o},

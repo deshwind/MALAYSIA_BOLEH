@@ -48,7 +48,7 @@ if(back){g.box(-.45,.84,-.31,.45,1.74,-.295,bg,SOLID,{skip:'',bv:0});r=pic(.84,1
 // one inside a room
 room(R,x,z,yaw,sty=[Mai.BG,Mai.INK],nm='Maibank',back,y=0){R.g.at(R.x+x,y,R.z+z,yaw);R.s.g.at(R.x+x,y,R.z+z,yaw);this.draw(R.g,R.s.g,(w,h,f,px)=>R.s.uv(R.s.txt(w,h,null,f,px)),sty,nm,back);R.g.at(R.x,0,R.z);R.s.g.at(R.x,0,R.z);R.solid(x-sin(yaw)*.03,z-cos(yaw)*.03,.5,.29,y,y+2.2,{yaw});const s=R.spot({lx:x+sin(yaw)*.82,lz:z+cos(yaw)*.82,r:.8,t:'Use the cash machine',go:()=>this.use(nm,sty,yaw)});if(y)s.y=y;return s},
 off1:u=>{const lw=u.ga&&u.gz?hypot(u.ga[0]-u.gz[0],u.ga[1]-u.gz[1]):u.L;return u.at*(lw/2-.66)},
-IN:{pav:[[8.5,43.66,PI],[9.7,43.66,PI]],suria:[[8.5,43.66,PI],[9.7,43.66,PI]],pasar:[[10.4,29.66,PI]],kosmik:[[-10,41.62,PI],[-11.3,41.62,PI]],lrt:[[0,3.9,PI,1.1,1]],mrt:[[0,5.52,PI,1.1,1]]},
+IN:{eks:[[10.6,43.66,PI],[11.8,43.66,PI]],pav:[[8.5,43.66,PI],[9.7,43.66,PI]],suria:[[8.5,43.66,PI],[9.7,43.66,PI]],pasar:[[10.4,29.66,PI]],kosmik:[[-10,41.62,PI],[-11.3,41.62,PI]],lrt:[[0,3.9,PI,1.1,1]],mrt:[[0,5.52,PI,1.1,1]]},
 inside(R){for(const[x,z,y,h,b]of this.IN[R.id]||[])this.room(R,x,z,y,undefined,undefined,b,h||0)},
 // ---- where they stand in the street
 add(x,z,yaw,nm,sty,back,u){const o={x,z,yaw,nm,sty,back,u,fx:x+sin(yaw)*.85,fz:z+cos(yaw)*.85};this.L.push(o);const k=floor(x/40)*4096+floor(z/40);let l=this.G.get(k);if(!l)this.G.set(k,l=[]);l.push(o);const q=Street.key(x,z);let t=Street.T.get(q);if(!t)Street.T.set(q,t={k:q,u:[],p:[]});(t.x=t.x||[]).push(['atm',x,z,yaw,o]);
