@@ -56,7 +56,7 @@ Game.go('fade');await UI.fade(1);this.pz=null;$('#cam').hidden=true;Me.keys=null
 update(dt){if(!dt||Game.state==='title'||Game.state==='free')return;if(this.pz)this.pz(dt);if(World.inside){this.gone();if(this.sc.length)this.scenes(0);if(this.ask&&!this.ask.busy)this.quit();return}
 if(this.g)this.tour(dt);else if((this.t-=dt)<0){this.t=9;if(this.part(Me.X,Me.Z)>.09&&Me.H<4&&!(Sky.rain>.4))this.group(Me.X,Me.Z)}
 this.scenes(dt);if((this.st-=dt)<0){this.st=5;if(this.sc.length<2&&Me.H<4&&!(Sky.rain>.4))this.scene(Me.X,Me.Z)}
-const a=this.ask;if(a){if(!a.busy){a.t-=dt;a.p.face=atan2(Me.X-a.p.X,Me.Z-a.p.Z);const d=hypot(a.p.X-Me.X,a.p.Z-Me.Z);if(a.t<0||d>22||Me.mode!=='foot'){this.quit();return}}}else if((this.at-=dt)<0){this.at=3;const act=typeof Act!=='undefined'&&Act.now||typeof Story!=='undefined'&&Story.on;if(Me.mode==='foot'&&Game.state==='play'&&!act&&!Me.keys&&!Me.hold&&!UI.busy){const q=this.want();if(q)this.begin(q)}}},
+const a=this.ask;if(a){if(!a.busy&&!Me.focus){a.t-=dt;a.p.face=atan2(Me.X-a.p.X,Me.Z-a.p.Z);const d=hypot(a.p.X-Me.X,a.p.Z-Me.Z);if(a.t<0||d>22||Me.mode!=='foot'){this.quit();return}}}else if((this.at-=dt)<0){this.at=3;const act=typeof Act!=='undefined'&&Act.now||typeof Story!=='undefined'&&Story.on;if(Me.mode==='foot'&&Game.state==='play'&&!act&&!Me.keys&&!Me.hold&&!UI.busy){const q=this.want();if(q)this.begin(q)}}},
 clear(){this.gone();for(const s of this.sc){Cast.drop(s.p);Cast.drop(s.c)}this.sc=[];this.ask=null;this.pz=null;this.at=35;this.t=6}};
 Spots.F.push((x,z,h,f)=>Tourist.near(x,z,h,f));
 Game.when('tick',dt=>Tourist.update(dt));Game.when('begin',()=>{Tourist.clear();Tourist.n=Game.save.tour||0});Game.when('save',s=>{s.tour=Tourist.n});

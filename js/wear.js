@@ -21,13 +21,13 @@ free:(k,v)=>v==='none'||{top:'open tee',bot:'long',shoe:'run',wat:'watch'}[k]?.s
 opts(w){const T=this.TOP[w.top],B=this.BOT[w.bot],o={f:w.g==='f'?1:0,hair:w.hair,grin:w.g==='f'?3:4};if(!T[5])Object.assign(o,B[2]);Object.assign(o,T[2],this.SHOE[w.shoe][2],this.HAT[w.hat][2],this.SPEC[w.spec][2],this.BAG[w.bag][2],this.WAT[w.wat][2]);if(w.top==='suit')o.tiec='#b8303a';if(w.beard==='mous')o.mous=1;if(w.beard==='beard')o.beard=1;const hc=DYE[w.hatc]||DYE.red;if(o.scarf){o.hair='tudung';o.mous=o.beard=0}else if(o.hat){o.fl=1;o.capc=o.hatc=hc}const b=DYE[w.bagc]||DYE.brown;o.bagc=o.packc=b;return o},
 put(w,quick){const i=LOOKS.length-1,o=this.opts(w),L=LOOKS[i],p=Me.p,c=c01;L.f=o.f;L.hair=o.hair;const old=Folk.I[i];if(this.key!==JSON.stringify(o)){this.key=JSON.stringify(o);Folk.I[i]=[new Inst(person(o,0),M.folk,M.folkD,6,{iD:1}),new Inst(person(o,1),M.folk,M.folkD,6,{iD:1})];for(const q of old||[]){Gfx.scene.remove(q.m);q.v.g.dispose();if(q.sm){Gfx.shadow.remove(q.sm);q.s.g.dispose()}}}
 const T=this.TOP[w.top],top=DYE[w.topc]||DYE.teal;p.f=o.f;p.sc=o.f?.965:1;p.sk=c(this.SK[w.sk]||this.SK[4]);p.tc=c(top);p.b=c(T[5]?(w.top==='kurung'?cmul(top,.84):w.top==='saree'?top:top):DYE[w.botc]||DYE.navy);p.hc=c(o.scarf?DYE[w.hatc]||DYE.pink:this.HC[w.hairc]||this.HC.black);p.s=c(DYE[w.shoec]||DYE.white);p.e=c(T[4]||'#f6f3ea');if(w.top==='saree')p.tc=c(cmul(top,.8));if(Me.car&&Me.car.k==='moto')Me.car.c=[Me.car.c[0],this.shirt()]},
-shirt(){return c01(DYE[this.w.topc]||DYE.teal).map(v=>v*.95)},
+shirt(){return c01(DYE[this.w&&this.w.topc]||DYE.teal).map(v=>v*.95)},
 // ---- the mirror: the camera stands in front of you while you choose
 look(){const p=Me.p,x=p.X,z=p.Z,y=p.h;let b=null,bs=-1;const Y0=Me.cy+PI;for(let i=0;i<16;i++){const a=Y0+(i%2?-1:1)*ceil(i/2)*PI/8,D=World.ray(x,y+1.0,z,x+sin(a)*2.9,y+1.05,z+cos(a)*2.9)*2.9,s=min(D,2.7)-abs(wrap(a-Y0))*.12;if(s>bs){bs=s;b=[a,D]}}const a=b[0],d=clamp(b[1]-.15,1.25,2.75);this.y0=p.y;p.y=a-.28;p.v=0;p.pose='idle';this.near=p.near;p.near=false;Me.eye=(dt,c)=>{const s=d*.30,rx=cos(a),rz=-sin(a);c.position.set(x+sin(a)*d,y+1.12,z+cos(a)*d);c.up.set(0,1,0);c.lookAt(x-rx*s,y+.80,z-rz*s);const f=clamp(46+(2.75-d)*17,46,74);if(abs(c.fov-f)>.1){c.fov=f;c.updateProjectionMatrix()}Me.snap=1}},
 done(){Me.eye=null;Me.fov=0;Me.snap=1;Me.p.pose='walk';if(this.y0!==undefined)Me.p.y=this.y0;UI.play();Game.store()},
 // a row of the list: left and right change it
 row(t,n,k,L,v){const W=n;return{t,v:()=>v(W[k]),set:d=>{const A=L();let i=A.indexOf(W[k]);i=(i+d+A.length)%A.length;W[k]=A[i];this.fix(W);this.put(W);Sound.move()}}},
-fix(w){for(const k of['top','bot','shoe','hat','bag']){const L=(this[this.TB[k]][w[k]][3]||'').split(' ');if(L[0]&&!L.includes(w[k+'c']))w[k+'c']=L[0]}},
+fix(w){const D=this.base(w.g);for(const k of this.K)if(!this[this.TB[k]][w[k]])w[k]=D[k];if(!this.HAIR[w.hair])w.hair=D.hair;if(!this.BEARD[w.beard])w.beard=D.beard;for(const k of['top','bot','shoe','hat','bag']){const L=(this[this.TB[k]][w[k]][3]||'').split(' ');if(L[0]&&!L.includes(w[k+'c']))w[k+'c']=L[0]}},
 hues(k){return()=>(this[this.TB[k]][this.n[k]][3]||'').split(' ')},
 // which clothes this shop has
 SET:{fashion:'open tee rows hood office blouse dress suit batik',sport:'jersey tee hood rows',old:'batik kurung melayu cheong tang kurta saree blouse'},
@@ -44,7 +44,7 @@ I.push({t:'Cut it!',v:()=>sum()?'RM '+sum():'',go:async()=>{const s=sum();if(!s)
 Game.go('menu');this.look();UI.menu({title:N&&N.u?N.u.name:'Hairdresser',dim:false,cls:'wr',note:'You have RM '+RMS(Game.money)+'.',items:I,back:()=>{this.put(w);this.done()}})},
 // ---- the very first question of a new game
 first(){return new Promise(ok=>{const n=this.n=this.w,I=this.me(n);I.push(this.row('Hair',n,'hair',()=>Object.keys(this.HAIR),v=>this.HAIR[v]),this.row('Hair colour',n,'hairc',()=>Object.keys(this.HC),hueN),this.row('Shirt colour',n,'topc',this.hues('top'),hueN));const go=()=>{this.wait=null;this.done();ok()};this.wait=go;I.push({t:'Let’s go!',big:1,go});Game.go('menu');this.look();UI.menu({title:'This is you',dim:false,cls:'wr',note:'Use the left and right keys, or click. You can change it all later: Phone → My look, clothes shops and salons.',items:I})})}};
-Game.when('begin',()=>{const s=Game.save.wear;Wear.w=Object.assign(Wear.base(s&&s.w&&s.w.g||'m'),s&&s.w);Wear.own=Object.assign({},s&&s.own);Wear.fix(Wear.w);Wear.put(Wear.w)});
+Game.when('begin',()=>{const s=Game.save.wear;Wear.w=Object.assign(Wear.base(s&&s.w&&s.w.g||'m'),s&&s.w);Wear.own=Object.assign({},s&&s.own);Wear.fix(Wear.w);Wear.put(Wear.w);if(Kap.c)Kap.c.c=[Kap.c.c[0],Wear.shirt()]});
 Game.when('save',s=>{if(Wear.w)s.wear={w:Wear.w,own:Wear.own}});
 Phone.IC['My look']=['#d2588f','<path d="M18 9l-10 5 3.500 8 4-1.500V39h17V20.500l4 1.500 3.500-8-10-5a6.500 6.500 0 0 1-12 0z"/>'];
 Phone.apps.push({t:'My look',on:()=>Me.mode==='foot'&&!Act.now,v:()=>'Clothes, colours, man or woman',go:()=>Wear.open(null)});
