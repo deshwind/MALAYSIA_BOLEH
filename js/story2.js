@@ -26,7 +26,7 @@ weed(){Gfx.drop(this.gm);this.gm=null;World.clear('garden');const i=Gfx.lights.i
 carry(m){this.hand=m;this.each(()=>{if(this.hand!==m)return;const p=Me.p,C=Me.car;if(C){const k=C.k==='moto';this.set(m,C.x-sin(C.y)*(k?.2:.3),(C.h||0)+(k?1.32:(C.K.H||1.5)-.05),C.z-cos(C.y)*(k?.2:.3),C.y)}else{p.arm='map';this.set(m,p.X+sin(p.y)*.46,p.h+.62,p.Z+cos(p.y)*.46,p.y)}})},
 put(){const m=this.hand;this.hand=null;Me.p.arm='';if(m)this.off(m)},
 // a black screen while something changes, and perhaps the clock moves on
-async dark(f,h){Game.go('fade');await UI.fade(1);if(h!==undefined){const d=(h-Sky.hour+24)%24;if(Sky.hour+d>=24){Sky.day++;Sky.plan();Game.on('day')}Sky.hour=h;Sky.rain=Sky.wet=0;if(h>17||h<6)Sky.at=99;Sky.update(0)}if(f)await f();Me.update(0);View.set();Street.all(Me.X,Me.Z);Folk.fill(Me.X,Me.Z);Game.go('play');In.grab();await UI.fade(0)},
+ep:0,async dark(f,h){const e=this.ep,gone=()=>e!==this.ep&&new Promise(()=>{});Game.go('fade');await UI.fade(1);await gone();if(h!==undefined){const d=(h-Sky.hour+24)%24;if(Sky.hour+d>=24){Sky.day++;Sky.plan();Game.on('day')}Sky.hour=h;Sky.rain=Sky.wet=0;if(h>17||h<6)Sky.at=99;Sky.update(0)}if(f)await f();await gone();Me.update(0);View.set();Street.all(Me.X,Me.Z);Folk.fill(Me.X,Me.Z);Game.go('play');In.grab();await UI.fade(0);await gone()},
 evening(){return Sky.hour>=19.4||Sky.hour<2?undefined:19.9},
 // the camera follows its own path; f(seconds) gives where it stands and what it looks at
 film(f,fov=50){Me.lockMove=true;UI.movie=2;Me.keys=()=>{};let t=0;Me.eye=(d,c)=>{t+=d;const[a,b,v]=f(t),F=v||fov;c.position.set(...a);c.up.set(0,1,0);c.lookAt(...b);if(abs(c.fov-F)>.1){c.fov=F;c.updateProjectionMatrix()}}},
@@ -75,7 +75,7 @@ const k=floor((this.t-2.2)/this.q);if(k!==this.k){this.k=k;if(k>=-8&&k<this.P.le
 let L=0;for(const n of this.N){if(!n.s&&this.t-n.t>.2){n.s=2;n.e.className='m';this.c=0;this.e=max(.05,this.e-.16);Sound.hiss(.05,'lowpass',300,.8,.05)}const x=(n.t-this.t)/this.LEAD;if(x<1.02&&x>-.12){n.e.style.display='block';n.e.style.left=(12+x*86)+'%'}else n.e.style.display='none';if(n.s)L++}
 const s=this.n+' of '+this.N.length+(this.c>4?'   ·   '+this.c+' in a row':'');if(s!==this.st)this.tx.textContent=this.st=s;if(L===this.N.length){this.won=this.n>=this.o.need;this.end1=.01;this.el.style.opacity=0;if(this.won){w.la=10.4;Fire.go(14,w.y+PI);Sound.yay();UI.banner('The lion dances!',this.n+' of '+this.N.length+' beats',3.4);for(const p of w.c)if(!p.lion&&!w.sh.includes(p))p.pose='cheer'}else{UI.banner('Almost!',this.n+' of '+this.N.length+' beats. The lion needs '+this.o.need,3.4);Sound.nay()}}},
 async finish(){this.live=0;const o=this.o,win=this.won;await Tale.dark(()=>{this.close();Act.now=null;if(o.out)o.out(win)});Game.on('drum',this.n);o.done(win)},
-close(){this.live=0;if(this.el)this.el.remove();this.el=null;$('#bl').style.opacity=1;if(this.w)this.w.mute=0;if(this.dp)this.dp.hide=0;Tale.cut();Me.lockMove=false},
+close(){this.live=0;if(this.el)this.el.remove();this.el=null;$('#bl').style.opacity='';if(this.w)this.w.mute=0;if(this.dp)this.dp.hide=0;Tale.cut();Me.lockMove=false},
 end(){this.close();if(this.o.out)this.o.out(0)}};
 // ------------------------------------------------------------------ twenty coconuts that would rather be somewhere else
 const Nuts={L:[],

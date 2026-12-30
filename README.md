@@ -31,7 +31,7 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 - **Sit down at a mamak.** Take a table, order, and the waiter brings it to you while the roti flies and the football plays.
 - **Sleep in a hotel.** Some have a key board and lockers, some have marble and a piano. The front desk also knows what to see in KL.
 - **Open a savings account** at any bank or cash machine. Your money grows a little every day, and you can send some to a friend.
-- **Make friends.** Say hello, swap numbers, and write to each other. Lost tourists need help too.
+- **Make friends.** Say hello, swap numbers, and write to each other. Meet them for food at a small table on the pavement, ask for a favour, or race them for money. Every one of them has a different trick up their sleeve. Lost tourists need help too.
 - **Ride the indoor roller coaster** at Kosmik World in Times Square.
 - **Hunt for food.** There are 38 dishes to taste for your food book. The night stalls in Kampung Baru are a good place to start.
 - **Eat your way through the night market.** The stalls go up on Lorong TAR every Saturday, and in Kampung Baru every Wednesday and Sunday.
@@ -42,7 +42,9 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 - **Play the story,** eighteen chapters. First save Jalan Alor from a very shiny mall, then bring the whole city to one table. After that, turn one stall into a business. Every chapter pays more than the one before.
 - **Run your own food stalls.** Choose the place, choose the cook, and collect the money on your phone. One of the stalls arrives by helicopter, and you are the pilot.
 - **Open a real restaurant.** Find investors on level 40, pick the colour, cut the ribbon, and stop by whenever you want to help behind the counter.
-- **Spend it.** Buy a sports car, or a flat on floor 38 with a view of the towers.
+- **Spend it.** Buy a sports car, or a flat on floor 38 with a view of the towers. Paint the flat, get a cat, a fish tank and an arcade machine, and throw a party.
+- **Make your own car better.** Any workshop sells a faster engine, sticky tyres, lights underneath, a horn that sounds like a rooster, and a golden tiger for the roof.
+- **Buy an old wooden house** in Kampung Baru. It comes with a hammock, a chilli garden and four hens.
 
 | | |
 |---|---|
