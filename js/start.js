@@ -33,8 +33,10 @@ const e=Nav.edge(w.x,w.z),c=e[0].p.at(e[1]),sd=((w.x-c[0])*c[3]-(w.z-c[1])*c[2])
 put(.42,(x,z,y)=>{w.pp=[x,z,y]});
 put(.85,(x,z,y)=>{const h=World.ground(x,z,1);g.at(x,h,z,y);s.at(x,h,z,y);for(const a of[-.72,.72])g.cyl(a,0,-.05,.05,.05,2.25,8,'#d8b25a');g.box(-.86,.78,-.05,.86,2.1,.05,'#33373d',SOLID,{bv:.04});for(const e of[1,-1]){const z=e*.056,a=-.82*e,b=.82*e;s.pic([a,.82,z],[b,.82,z],[b,2.06,z],[a,2.06,z],this.R['b'+i],NIGHT)}World.box(x,z,.86,.12,y,0,2.2,own)});
 for(let k=0;k<2;k++){put(.42,(x,z)=>{g.at(x,World.ground(x,z,1),z,0);this.tyres(g,0,0,r);this.flag(g,0,.75,0,k?1:-1,.8);World.post(x,z,.36,0,1.2,own)});put(.95,(x,z,y)=>{const Y=y+(k?.35:-.35);g.at(x,World.ground(x,z,1),z,Y);Props.bike(g,r,{c:['#d8262a','#1f5fb8','#f2b61c'][(i+k)%3]});World.box(x,z,.3,.85,Y,0,1.1,own)})}
-g.off();s.off();d.off();for(const[q,m,o]of[[g,M.flat2,{cast:true}],[s,this.mt,{}],[d,M.drape,{cast:false,order:2}]])if(q.n)Gfx.add(q.build(1),m,o);return w},
+g.off();s.off();d.off();for(const[q,m,o]of[[g,M.flat2,{cast:true}],[s,this.mt,{}],[d,M.drape,{cast:false,order:2}]])if(q.n){const k=Gfx.add(q.build(1),m,o);if(q===d){w.ln=k;Gfx.show(k,false)}}return w},
+// painted the moment the race starts, gone when it is over
+line(){const n=Act.now===Race?Race.i:-1;for(const w of this.L)if(w.ln)Gfx.show(w.ln,w.i===n)},
 init(){this.sheet();this.L=Race.T.map((t,i)=>this.build(i));this.cast()},
 cast(){this.L.forEach((w,i)=>{if(w.p&&Cast.L.includes(w.p)||!w.pp)return;const P=this.P[i];w.p=Cast.add(Object.assign({X:w.pp[0],Z:w.pp[1],y:w.pp[2],watch:1},P.o));w.p.nm=P.n})},
 update(dt){if((this.t-=dt)>0)return;this.t=.4;const on=!World.inside&&!Act.now;for(const w of this.L){const d=hypot(w.x-Me.X,w.z-Me.Z),k='race'+w.i,s=on&&d<130&&Me.H<60;if(s!==!!w.ring){w.ring=s;s?Ring.put(k,w.x,w.z,1.5):Ring.off(k)}if(d>70)w.said=0;if(on&&d<15&&!w.said&&w.p&&Game.state==='play'&&Me.H<3){w.said=1;w.p.wave=1.6;UI.say(w.p,Race.open()?pick(this.P[w.i].hi,random()):'The race starts at eight tonight. Come, you can wait with me!',4)}}}};
-Game.when('ready',()=>Start.init());Game.when('begin',()=>{for(const w of Start.L){w.said=0;w.ring=0;Ring.off('race'+w.i)}Start.cast()});Game.when('tick',dt=>{if(dt&&Game.state==='play')Start.update(dt)});
+Game.when('ready',()=>Start.init());Game.when('begin',()=>{for(const w of Start.L){w.said=0;w.ring=0;Ring.off('race'+w.i)}Start.cast()});Game.when('tick',dt=>{Start.line();if(dt)Median.rustle(dt);if(dt&&Game.state==='play')Start.update(dt)});

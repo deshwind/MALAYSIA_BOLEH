@@ -71,8 +71,12 @@ find(){let b=null,bd=1e9;const X=World.inside?World.room.out[0]:Me.X,Z=World.ins
 // ---- the screen
 use(nm,sty,yaw){this.ph=0;this.nm=nm;this.sy=sty;Me.p.v=0;Me.p.y=yaw+PI;Me.cy=yaw+PI;Sound.beep();if(!Bank.o)this.join();else this.main()},
 head(){const w=430,h=74,c=cv(w*2,h*2),x=c.getContext('2d');x.scale(2,2);const[bg,fg]=this.sy;x.fillStyle=bg;x.beginPath();x.roundRect(0,0,w,h,16);x.fill();Mai.name(x,this.nm,14,6,w-28,h-12,bg,fg);c.style.cssText='width:100%;display:block;border-radius:16px;margin-bottom:4px';return c},
-show(o){Game.go('menu');UI.menu(Object.assign({cls:'atm'},o));$('#scr .menu').prepend(this.head())},
-ph:0,box(o,back){if(this.ph){Game.go('phone');UI.menu(Object.assign({cls:'msg'},o,{back}))}else this.show(Object.assign(o,{back}))},
+show(o){Game.go('menu');UI.menu(Object.assign({cls:'atm'},o));const m=$('#scr .menu');m.prepend(this.head());if(Bank.o)m.append(this.sum())},
+// the same on the phone
+top(){const h=$('#scr .menu h2');if(Bank.o&&h)h.after(this.sum())},
+// the amount in the account, big, and the cash next to it
+sum(){const L=Bank.h.filter(h=>h[1]==='Interest'&&Sky.day-h[0]<1),g=L.reduce((a,h)=>a+h[2],0);return el('div',{class:'bal'},el('small',{},'IN YOUR ACCOUNT'),el('b',{},'RM '+RMS(Bank.b)),el('div',{},el('i',{html:'Cash with you <em>RM '+RMS(Game.money)+'</em>'}),...(g>0?[el('i',{html:'Today’s interest <em>+ RM '+RMS(g)+'</em>'})]:[])))},
+ph:0,box(o,back){if(this.ph){Game.go('phone');UI.menu(Object.assign({cls:'msg'},o,{back}));this.top()}else this.show(Object.assign(o,{back}))},
 join(){this.show({title:'Welcome',note:'You need a savings account to use the machine. It is free, it works at every bank, and your money grows 1% a day.',items:[{t:'Open a free account',go:()=>{Bank.open();this.main()}},{t:'Not now',go:()=>UI.play()}],back:()=>UI.play()})},
 main(i=0){this.show({title:'What would you like to do?',i,note:Bank.note(),items:[{t:'Take money out',go:()=>this.cash(-1)},{t:'Put money in',go:()=>this.cash(1)},{t:'Send money to someone',go:()=>Pals.pick(()=>this.main(2))},{t:'Last payments',go:()=>this.last()},{t:'Take your card',go:()=>this.off()}],back:()=>this.off()})},
 off(){Sound.beep();UI.play()},
