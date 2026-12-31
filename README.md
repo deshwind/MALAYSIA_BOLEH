@@ -31,7 +31,7 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 - **Sit down at a mamak.** Take a table, order, and the waiter brings it to you while the roti flies and the football plays.
 - **Sleep in a hotel.** Some have a key board and lockers, some have marble and a piano. The front desk also knows what to see in KL.
 - **Open a savings account** at any bank or cash machine. Your money grows a little every day, and you can send some to a friend.
-- **Make friends.** Say hello, swap numbers, and write to each other. Meet them for food at a small table on the pavement, ask for a favour, or race them for money. Every one of them has a different trick up their sleeve. Lost tourists need help too.
+- **Make friends.** Say hello, swap numbers, and write to each other. Meet them for food at a small table on the pavement, ask for a favour, or race them for money. Best friends hang a picture of themselves in your flat. Every one of them has a different trick up their sleeve. Lost tourists need help too.
 - **Ride the indoor roller coaster** at Kosmik World in Times Square.
 - **Hunt for food.** There are 38 dishes to taste for your food book. The night stalls in Kampung Baru are a good place to start.
 - **Eat your way through the night market.** The stalls go up on Lorong TAR every Saturday, and in Kampung Baru every Wednesday and Sunday.
