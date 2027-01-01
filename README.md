@@ -22,7 +22,10 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 - **Swim** in the lake, the river and the pools, or wade through the fountains and drip all the way home.
 - **Fly.** Take a helicopter tour or fly it yourself, skydive over KLCC, or ride a hot-air balloon in the morning.
 - **Call a taxi** on your phone. Pick a place on the map, then enjoy the ride or skip it.
-- **Take the monorail, the LRT or the MRT.** Four lines, on tall legs and under the ground. Choose your stop, then look out of the window or skip the ride.
+- **Take the monorail, the LRT or the MRT.** Four lines, on tall legs and under the ground. Screens at every station show the next train, and screens on board show the next stop. Look out of the window or skip the ride.
+- **Get lost in four big malls.** Suria KayElCC with its round court and a tunnel to the LRT, Pavillian with its crossing stairs, food court and Tokyo Lane, Berjalan Times Square with eight open floors, and The Eksceng at TRX. Hundreds of shops, and a covered bridge from Pavillian to Suria.
+- **Visit Petrosiens,** the science centre on level 4 of Suria KayElCC. Ride through the rainforest and under the ground, race a car, drive the digger, visit an oil platform and collect every stamp.
+- **Go to the Rock Hard Cafe.** Big burgers, guitars on the walls, and a stage where you can play the solo yourself.
 - **Spend a day at The Eksceng.** Three floors of shops under a leaf-shaped glass roof at TRX, and a whole park on top: a lawn with picnics and a kite, water that jumps out of the floor, a pond, a walk between the trees and a deck with a view of all the towers.
 - **Go up the towers.** Visit the Skybridge and the top deck of the Twin Towers, the Sky Deck and glass Sky Box of KL Tower, or the glass crown of Merdeka 118, 479 metres up.
 - **Parachute down** from any of the three, and aim for the ring.
@@ -32,7 +35,7 @@ An open-world game set in a toy-like Kuala Lumpur. The streets, parks, rail line
 - **Sleep in a hotel.** Some have a key board and lockers, some have marble and a piano. The front desk also knows what to see in KL.
 - **Open a savings account** at any bank or cash machine. Your money grows a little every day, you can send some to a friend, and the account pays for you when your cash runs out. Cash and account are both shown at the top left.
 - **Make friends.** Say hello, swap numbers, and write to each other. Meet them for food at a small table on the pavement, ask for a favour, or race them for money. Best friends hang a picture of themselves in your flat. Every one of them has a different trick up their sleeve. Lost tourists need help too.
-- **Ride the indoor roller coaster** at Kosmik World in Times Square.
+- **Ride the indoor roller coaster** at Kosmik World on level 5 of Times Square, then go bowling one floor up.
 - **Hunt for food.** There are 38 dishes to taste for your food book. The night stalls in Kampung Baru are a good place to start.
 - **Eat your way through the night market.** The stalls go up on Lorong TAR every Saturday, and in Kampung Baru every Wednesday and Sunday.
 - **Celebrate.** Every fifth day is a festival: Chinese New Year, Hari Raya, Merdeka Day, Deepavali or Christmas. Lights on every lamp post, a show, free food and fireworks.

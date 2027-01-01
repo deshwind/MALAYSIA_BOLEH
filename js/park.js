@@ -4,6 +4,8 @@ const Park={C:new Map(),on:new Map(),t:0,S:60,X:1e6,Z:0,
 KIND:['sedan','myvi','saga','hatch','axia','suv','bezza','sedan','alza','van','wira','x70','myvi','ativa','hatch','saga','saga85','x50','suv','myvi'],
 paint(){const WH='#e9e7de';MAPBAYS.forEach(([X,Z,A,n,s],r)=>{const x=X/10,z=Z/10,a=A/1000,u=[cos(a),sin(a)],v=[-u[1],u[0]],P=(p,q)=>[x+u[0]*p+v[0]*q,z+u[1]*p+v[1]*q],y=.158,g=City.pg(...P(n*1.25,2.5)),bar=(p0,q0,p1,q1)=>{const a=P(p0,q0),b=P(p1,q0),c=P(p1,q1),d=P(p0,q1);g.q([d[0],y,d[1]],[c[0],y,c[1]],[b[0],y,b[1]],[a[0],y,a[1]],WH)};
 for(let i=0;i<=n;i++)bar(i*2.5-.055,.1,i*2.5+.055,4.95);const b=s>0?4.95:.05;bar(-.055,b-.055,n*2.5+.055,b+.055);
+// arrows on the way between the rows; cars keep left
+if(n>5)for(let p=6.25;p<n*2.5-4;p+=17.5){const c=s>0?-1.75:6.75,h=s>0?-1:1,tri=(...k)=>g.tri(...(h>0?k:k.slice().reverse()).map(([a,q])=>{const w=P(a,q);return[w[0],y,w[1]]}),WH);if([-1.2,0,2.3].some(e=>{const w=P(p+e,c);return City.road(w[0],w[1])||City.at(w[0],w[1])}))continue;const e=h>0?-1:1,X=v=>p+v*e;const q=[X(-1.1),X(.5)];bar(min(...q),c-.07,max(...q),c+.07);tri([X(.5),c-.32],[X(.5),c+.32],[X(1.35),c]);tri([X(.5),c+.32],[X(.5),c-.32],[X(1.35),c])}
 const full=.2+.5*H(r,3);for(let i=0;i<n;i++){if(H(r,i,5)>full)continue;const q=P(i*2.5+1.25+(H(r,i,6)-.5)*.3,2.5+(H(r,i,7)-.5)*.35),k=floor(q[0]/this.S)+','+floor(q[1]/this.S);let l=this.C.get(k);if(!l)this.C.set(k,l=[]);const w=s*(H(r,i,8)<.72?1:-1);l.push({x:q[0],z:q[1],y:atan2(v[0]*w,v[1]*w)+(H(r,i,9)-.5)*.05,r:H(r,i,4)})}})},
 make(o){const k=pick(this.KIND,o.r);return{lot:1,v:0,k,K:Cars.K[k],x:o.x,z:o.z,y:o.y,c:Cars.paint(k,fract(o.r*173))}},
 // a square of parked cars comes and goes with you; a car you took stays yours

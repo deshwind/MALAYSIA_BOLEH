@@ -1,7 +1,7 @@
 'use strict';
 // ------------------------------------------------------------------ the two LRT lines: viaducts on legs, their stations and trains. One comes out of a tunnel near Hang Tuah and follows the river north; the other starts at the tunnel by Central Market and leaves over the river to the south
 const Line={L:[],E0:62,
-make(o){const l=Object.assign(Object.create(Rail),{cols:[],trains:[],st:[],gaps:[],feet:[],Y:9.6,HO:25.8,CO:8.6,CS:17.2,BG:5.6,HL:8.7,flip:-1,roof:'#eceae2',T0:0},Line.fn,o);this.L.push(l);Rail.all.push(l);return l},
+make(o){const l=Object.assign(Object.create(Rail),{cols:[],trains:[],st:[],gaps:[],feet:[],Y:9.6,HO:25.8,CO:8.6,CS:17.2,BG:5.6,HL:8.7,flip:-1,roof:'#eceae2',T0:0,far:null,eff:null},Line.fn,o);this.L.push(l);Rail.all.push(l);return l},
 // the middle of each line is known before the city is built, so that nothing else is put in its way
 plan(){for(const l of this.L)l.path()},
 near(x,z,r){return this.L.some(l=>{const b=l.bb;return x>b[0]-r&&x<b[2]+r&&z>b[1]-r&&z<b[3]+r&&l.C.near(x,z)[1]<r})},

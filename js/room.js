@@ -2,7 +2,7 @@
 // ------------------------------------------------------------------ indoors: a place is built when you walk in and taken away when you leave
 const Rooms={D:{},add(id,d){d.id=id;this.D[id]=d;return d}};
 class Room{
-constructor(d){Object.assign(this,{id:d.id,d,name:d.name,x:d.x,z:d.z,folk:[],sp:[],lt:d.lt||{},in:[d.x,d.z,0,0]});this.g=new Geo().at(d.x,0,d.z);this.gl=new Geo().at(d.x,0,d.z);const s=this.s=Object.create(Marks);s.sh=null;s.slot(.05,.05);s.g.at(d.x,0,d.z)}
+constructor(d){Object.assign(this,{id:d.id,d,name:d.name,x:d.x,z:d.z,folk:[],sp:[],lt:d.lt||{},in:[d.x,d.z,0,0]});this.g=new Geo().at(d.x,0,d.z);this.gl=new Geo().at(d.x,0,d.z);const s=this.s=Object.create(Marks);s.S=d.sheet||2048;s.sh=null;s.slot(.05,.05);s.g.at(d.x,0,d.z)}
 // solid things; x and z are measured from the middle of the room
 solid(x,z,w,d,y0,y1,o={}){return World.box(this.x+x,this.z+z,w,d,o.yaw||0,y0,y1,this.id,Object.assign({in:this.id},o))}
 post(x,z,r,y0,y1){const p=World.post(this.x+x,this.z+z,r,y0,y1,this.id);p.in=this.id;return p}

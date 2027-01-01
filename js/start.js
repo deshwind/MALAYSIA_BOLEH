@@ -12,7 +12,7 @@ const X=i*560,Y=620,w=540,H1=396;x.fillStyle='#23262e';x.fillRect(X,Y,w,H1);chk(
 const t=new THREE.CanvasTexture(c);t.anisotropy=Gfx.ani;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;this.mt=M.sign({uT:u(t)})},
 // a chequered flag on a pole; it hangs to the side s
 flag(g,x,y,z,s,k=1){g.cyl(x,y,z,.03*k,.026*k,1.7*k,6,'#d8b25a');const n=6,m=4,q=.15*k;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const P=(a,b)=>[x+s*a*q,y+1.62*k-b*q-a*a*.012*k,z+.07*k*sin(a*1.1)],a=P(i,j+1),b=P(i+1,j+1),c=P(i+1,j),d=P(i,j),C=(i+j)%2?'#17191e':'#fffaf0';g.q(a,b,c,d,C,NIGHT);g.q(b,a,d,c,C,NIGHT)}},
-tyres(g,x,z,r){for(let i=0;i<4;i++){const y=.0+i*.2,a=r.r(-.04,.04),b=r.r(-.04,.04);g.lathe(x+a,y,z+b,[[.2,.02,.6],[.3,0],[.34,.05],[.34,.15],[.3,.2],[.2,.18]],16,i%2?'#fff6e4':'#d8262a',SOLID,{aob:.7})}},
+tyres(g,x,z,r){for(let i=0;i<4;i++){const y=.0+i*.2,a=r.r(-.04,.04),b=r.r(-.04,.04);g.lathe(x+a,y,z+b,[[.2,.02,.6],[.3,0],[.34,.05],[.34,.15],[.3,.2],[.2,.18]],24,i%2?'#fff6e4':'#d8262a',SOLID,{aob:.7})}},
 // street furniture planned here: [size, name]
 furn(x,z,r){const S=Street.S;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const t=Street.T.get((floor(x/S)+i)+','+(floor(z/S)+j));if(t)for(const[L,k]of[[t.p,.1],[t.x||[],1]])for(const p of L){const d=World.P[p[0]],q=p[0]==='stop'?2.4:d?max(d[0],d[1]||0):.4;if(hypot(p[1]*k-x,p[2]*k-z)<r+q*.85)return p[0]}}return''},
 // nothing in the way here?
