@@ -5,6 +5,12 @@ Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright
 Changes: cut out, simplified and turned into a game map. Many shop and building names were changed.
 The map data made from it (data/map.js) is offered under the same licence.
 
+Heights of many buildings (data/real.js) were worked out with Google Open Buildings 2.5D Temporal, CC BY 4.0,
+https://sites.research.google/gr/open-buildings/temporal/
+Where the trees stand was checked with the High Resolution Canopy Height Maps by Meta and the World Resources Institute, CC BY 4.0,
+https://registry.opendata.aws/dataforgood-fb-forests/
+and with Copernicus Sentinel-2 data (2024 to 2026), https://sentinels.copernicus.eu
+
 Cars: low-poly car models by Quaternius (https://quaternius.com), CC0. Repacked and repainted.
 
 The Malaysian cars, buses, lorries, police, ambulance, fire engine, helicopter, planes and balloons,

@@ -48,7 +48,7 @@ can(){return Me.mode==='ride'||Me.mode==='coaster'?'Finish your ride first':Me.m
 open:(h,t=Sky.hour)=>!h||(h[0]<h[1]?t>=h[0]&&t<h[1]:t>=h[0]||t<h[1]),
 // go there at once and begin
 async start(it,s){if(it.page){UI.play();Game.go('menu');it.go(s);return}const why=this.can();if(why){UI.toast(why);Sound.nay();return why}if(it.need&&s&&!it.need(s))return 'money';UI.play();this.wait=null;if(it.pre)it.pre();if(this.busy)return;this.busy=1;try{const act=Act.now;if(act&&!it.keep)Act.stop();
-if(s||World.inside||!this.open(it.h)){Game.go('fade');await UI.fade(1);if(World.inside&&!(it.keep&&!s)){const o=World.room.out;World.leave(true);Me.put(o[0],o[1],o[2]||0)}if(s){if(Me.car){Me.car.v=0;Me.leave()}if(Cab.st)Cab.clear();const h=s[5];if(h)Me.put(s[1],s[2],s[3],h);else if(!s[4]){const q=Story.near(s[1],s[2],.45,14);Me.put(q[0],q[1],s[3]??atan2(s[1]-q[0],s[2]-q[1]))}}
+if(s||World.inside||!this.open(it.h)){Game.go('fade');await UI.fade(1);if(World.inside&&!(it.keep&&!s)){const o=World.room.out;World.leave(true);Me.put(o[0],o[1],o[2]||0)}if(s){if(Me.car){Me.car.v=0;Me.leave()}if(Cab.st)Cab.clear();const h=s[5];if(h)Me.put(s[1],s[2],s[3],h);else if(!s[4]){const q=Story.spot(s[1],s[2]);Me.put(q[0],q[1],s[3]??atan2(s[1]-q[0],s[2]-q[1]))}}
 this.skip(it);
 Me.snap=1;Me.cp=.12;Sky.update(0);Me.update(0);View.set();Street.all(Me.X,Me.Z);Folk.fill(Me.X,Me.Z);UI.T.place=null;Game.go('play');In.grab();await UI.fade(0)}
 if(!it.keep){Nav.clear();Story.show()}if(it.at&&!it.self)UI.banner(it.t,s&&!s[4]?s[0]:'',2.2);it.go(s)}finally{this.busy=0}},

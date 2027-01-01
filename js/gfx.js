@@ -2,7 +2,7 @@
 // ------------------------------------------------------------------ the picture: light, shadow, sky, haze
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z),u=v=>({value:v});
 const U={uCam:u(V3(0,0,0)),uSun:u(V3(0,1,0)),uSunC:u(V3(1,1,1)),uAmbS:u(V3()),uAmbG:u(V3()),uSkyZ:u(V3()),uSkyH:u(V3()),uSkyS:u(V3()),uFog:u(new THREE.Vector4(.0006,0,0,0)),uNight:u(0),uWet:u(0),uTime:u(0),uGrade:u(new THREE.Vector4(.93,1.02,0,0)),
-uSh0:u(null),uSh1:u(null),uSm0:u(new THREE.Matrix4()),uSm1:u(new THREE.Matrix4()),uShK:u(new THREE.Vector4(1,1,1,0)),uLM:u(null),uLMr:u(new THREE.Vector4(0,0,1/320,0)),uFac:u(null),uFacE:u(null),uGrd:u(null),uFlash:u(0),uClay:u(null),uOcc:u(null),uOccR:u(new THREE.Vector4(0,0,0,0)),uHill:u(null),uHillR:u(new THREE.Vector4(0,0,0,1)),uIn:u(null),uInR:u(new THREE.Vector4(0,0,0,0))};
+uSh0:u(null),uSh1:u(null),uSm0:u(new THREE.Matrix4()),uSm1:u(new THREE.Matrix4()),uShK:u(new THREE.Vector4(1,1,1,0)),uLM:u(null),uLMr:u(new THREE.Vector4(0,0,1/320,0)),uFac:u(null),uFacE:u(null),uWc:u(['#f0efea','#dcc7a4','#34393f','#a9aaa8','#a88752','#cfc6bb','#7f5a46'].map(c=>V3(...rgb(c).map(v=>v/255)))),uGrd:u(null),uFlash:u(0),uClay:u(null),uOcc:u(null),uOccR:u(new THREE.Vector4(0,0,0,0)),uHill:u(null),uHillR:u(new THREE.Vector4(0,0,0,1)),uIn:u(null),uInR:u(new THREE.Vector4(0,0,0,0))};
 const HEAD=`precision highp float;precision highp int;precision highp sampler2DArray;precision highp sampler2DShadow;
 uniform vec3 uCam,uSun,uSunC,uAmbS,uAmbG,uSkyZ,uSkyH,uSkyS;uniform vec4 uFog,uShK,uLMr,uGrade;uniform float uNight,uWet,uTime,uFlash;uniform highp sampler2DShadow uSh0,uSh1;uniform mat4 uSm0,uSm1;uniform sampler2D uLM,uClay,uOcc;uniform vec4 uOccR;uniform sampler2D uIn;uniform vec4 uInR;uniform highp sampler2D uHill;uniform vec4 uHillR;
 // the forest hill lifts whatever stands on it; gH is how much, so light near the ground still works from the ground up
@@ -47,13 +47,13 @@ M.flat2=M.flat.clone();M.flat2.uniforms=M.flat.uniforms;M.flat2.side=THREE.Doubl
 M.drape=mat(VTX+`/*pull .09*/out vec3 vL;void main(){vL=position;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=vec3(0.,1.,0.);vA=aN.w;vC=aC;gl_Position=projectionMatrix*viewMatrix*w;}`,M.flat.fragmentShader.slice(HEAD.length).replace('in float vH;void main(){gH=vH;','void main(){'),{side:THREE.DoubleSide});
 // painted walls: a sheet of small hand-painted squares, one per window bay, so buildings stay light but detailed
 M.wall=mat(VTX+`/*pull position.y<.3?.05:0.*/in vec2 aU;in vec4 aS;out vec2 vU;flat out vec4 vS;void main(){vP=position;vN=aN.xyz;vA=aN.w;vC=aC;vU=aU;vS=aS;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-`uniform sampler2DArray uFac,uFacE;in vec3 vP,vN;in vec4 vC;in float vA;in vec2 vU;flat in vec4 vS;out vec4 o;
+`uniform sampler2DArray uFac,uFacE;uniform vec3 uWc[7];in vec3 vP,vN;in vec4 vC;in float vA;in vec2 vU;flat in vec4 vS;out vec4 o;
 void main(){vec3 n=normalize(vN);vec2 c=floor(vU+vec2(1e-4)),f=vU-c,dx=dFdx(vU),dy=dFdy(vU);float r=h21(c*vec2(1.7,2.3)+vS.z*3.71),r2=h21(c.yx*3.1+vS.z*1.37+9.);float L=vS.x+floor(r*vS.y*.9999);
 vec4 t=textureGrad(uFac,vec3(f,L),dx,dy);vec4 e=textureGrad(uFacE,vec3(f,L),dx,dy);
 vec3 V=uCam-vP;float D=length(V);V/=D;vec3 R=vec3(n.z,0.,-n.x);float vn0=max(dot(V,n),.22),near=1.-smoothstep(48.,74.,D),rev=1.;
 // windows are set back: look a little way into the wall
 if(near>0.&&e.g>.3&&vS.w<253.){vec2 f2=clamp(f-vec2(dot(V,R),V.y)/vn0*.062*near,.003,.997);vec4 e2=textureGrad(uFacE,vec3(f2,L),dx,dy);t=textureGrad(uFac,vec3(f2,L),dx,dy);if(e2.g>.3)e=e2;else{e.rg=vec2(0.);rev=.74;}}
-vec3 pc=lin(vC.rgb)*lin(t.rgb)*1.5625;vec3 dc=lin(t.rgb);if(vS.w>.5&&vS.w<1.5)dc*=lin(vC.rgb)*1.9;vec3 b=mix(dc,pc,t.a)*rev;float g=0.;
+vec3 pc=lin(vC.rgb)*lin(t.rgb)*1.5625;vec3 dc=lin(t.rgb);if(vS.w>.5&&vS.w<1.5)dc*=lin(vC.rgb)*1.9;if(vS.w>2.5&&vS.w<9.5){dc*=lin(vC.rgb)*1.9;pc=lin(uWc[int(vS.w-2.5)])*lin(t.rgb)*1.5625;}vec3 b=mix(dc,pc,t.a)*rev;float g=0.;
 vec3 bn=n;b=clay(b,bn,vP,mix(.35,1.,t.a));
 // lighter and warmer towards the top, cooler near the street
 b*=mix(vec3(.90,.92,.955),vec3(1.03,1.015,.99),smoothstep(0.,26.,vP.y-gH));b*=1.+.07*smoothstep(20.,150.,vP.y-gH);
