@@ -1,0 +1,17 @@
+'use strict';
+// ------------------------------------------------------------------ covered walkways: a thin roof on dark steel posts that keeps sun and rain off the people on the pavement
+const Teduh={W:1.3,Y:2.95,
+// every walkway in steps of about three metres; where a road crosses or a house stands there is no roof
+runs(){const R=[];for(const a of TEDUH){const P=dec(a),L=new Path(P),n=max(2,round(L.L/3)),q=[];for(let i=0;i<=n;i++){const s=L.at(L.L*i/n);q.push([s[0],s[1],s[2],s[3]])}R.push(q)}return R},
+before(){const Q=new Map(),k=(x,z)=>floor(x/4)+','+floor(z/4);for(const r of this.runs())for(let i=0;i<r.length-1;i++)for(const t of[0,.5]){const x=mix(r[i][0],r[i+1][0],t),z=mix(r[i][1],r[i+1][1],t);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const g=k(x+a*4,z+b*4);if(!Q.has(g))Q.set(g,[]);Q.get(g).push([x,z])}}
+const near=(x,z,d)=>(Q.get(k(x,z))||[]).some(p=>hypot(p[0]-x,p[1]-z)<d),d=City.d;this.cut=[d.trees.length,d.props.length];d.trees=d.trees.filter(t=>!near(t[0]/10,t[1]/10,2.1));d.props=d.props.filter(p=>p[0]==='stop'||!near(p[1]/10,p[2]/10,1.7));this.cut=[this.cut[0]-d.trees.length,this.cut[1]-d.props.length]},
+ok(x,z){return!City.road(x,z)&&!City.at(x,z)&&!City.wet(x,z)},
+build(){const w=this.W,Y=this.Y,top='#8f979b',un='#efe7d6',ed='#3b4146',po='#2f3539';let m=0,n=0;for(const r of this.runs()){const k=r.length-1,on=[];for(let i=0;i<k;i++){const a=r[i],b=r[i+1],x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;on.push(this.ok(x,z)&&this.ok(a[0]+a[2]*.4,a[1]+a[3]*.4)&&this.ok(b[0]-b[2]*.4,b[1]-b[3]*.4))}
+for(let i=0;i<k;i++)if(on[i]&&!on[i-1]&&!on[i+1])on[i]=false;
+const e=r.map((p,i)=>{const a=r[max(0,i-1)],b=r[min(k,i+1)],l=hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l,nz=(b[0]-a[0])/l;return[[p[0]+nx*w,p[1]+nz*w],[p[0]-nx*w,p[1]-nz*w],[nx,nz]]});
+for(let i=0;i<k;i++){if(!on[i])continue;const[a,b]=e[i],[c,d]=e[i+1],F=City.flat(r[i][0],r[i][1]);F.off();const q=(A,B,C,D,y,col,up,kd)=>{const s=(B[0]-A[0])*(D[1]-A[1])-(B[1]-A[1])*(D[0]-A[0]);(s<0)===up?F.q([A[0],y,A[1]],[B[0],y,B[1]],[C[0],y,C[1]],[D[0],y,D[1]],col,kd):F.q([D[0],y,D[1]],[C[0],y,C[1]],[B[0],y,B[1]],[A[0],y,A[1]],col,kd)},sd=(A,B,nx,nz)=>{const f=(B[0]-A[0])*-nz+(B[1]-A[1])*nx;const g=f<0?[A,B]:[B,A];F.q([g[0][0],Y,g[0][1]],[g[1][0],Y,g[1][1]],[g[1][0],Y+.16,g[1][1]],[g[0][0],Y+.16,g[0][1]],ed)};
+q(a,b,d,c,Y+.16,top,true,SOLID);q(a,b,d,c,Y,un,false,SOLID);const nn=e[i][2];sd(a,c,nn[0],nn[1]);sd(b,d,-nn[0],-nn[1]);if(!on[i-1]){const t=[r[i][0]-r[i+1][0],r[i][1]-r[i+1][1]],l=hypot(...t)||1;sd(a,b,t[0]/l,t[1]/l)}if(!on[i+1]){const t=[r[i+1][0]-r[i][0],r[i+1][1]-r[i][1]],l=hypot(...t)||1;sd(c,d,t[0]/l,t[1]/l)}
+// a light in every second field, two posts at every second joint
+{const x=(r[i][0]+r[i+1][0])/2,z=(r[i][1]+r[i+1][1])/2;if(i%2===0){F.at(x,0,z,atan2(nn[0],nn[1]));F.q([-.6,Y-.015,-.07],[.6,Y-.015,-.07],[.6,Y-.015,.07],[-.6,Y-.015,.07],'#fff1cf',NIGHT);F.off();if(i%8===0)Gfx.lights.push([x,z,6,.3,.27,.2])}}
+for(const j of on[i+1]?[i]:[i,i+1])if(j%2===0||!on[j-1]||!on[j]){for(const s of[-1,1]){const x=r[j][0]+nn[0]*s*(w-.22),z=r[j][1]+nn[1]*s*(w-.22);if(City.road(x,z))continue;F.at(x,0,z,atan2(nn[0],nn[1]));F.box(-.055,.1,-.055,.055,Y,.055,po,SOLID,{bv:0,skip:'tb'});F.bar([0,Y-.5,0],[0,Y-.02,-s*.55],.03,4,po);F.off();World.post(x,z,.09,0,Y);n++}}m++}}this.n=[m*3,n]}};
+{const b=West.before,d=West.build;West.before=function(){b.call(this);Teduh.before()};West.build=function(){d.call(this);Teduh.build()}}

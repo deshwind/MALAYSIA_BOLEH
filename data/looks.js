@@ -33,7 +33,6 @@ const LOOK=[
 // Menara Binjai: green glass, a strip of gardens up the corner, a top that rises to a point
 [[872,871,873],{mod:'vf',col:'#77b5a6',f:3,fl:4,bay:3.4},[['slant',0,138,141,158,'u',{mod:'gg',col:'#8fc4b6',f:1,edge:'#dfe7e4'}],['skin',0,13,{mod:'panel',col:'#f1f0eb',f:0,fl:6.5,bay:5},.5]]],
 [[873],{},[...[0,1,2,3,4,5,6].map(q=>['plants',[.9,.0,1,.5],22+q*17,7,.9])]],
-[[733],{mod:'gg',col:'#8fb0c4',f:1,fl:4},[['ribs',9,.7,.7,'#dfe3e4',0,236]]],
 // Sky Suites: three green glass towers
 ...[710,707,711,709].map(i=>[[i],{mod:'hs',col:'#8fc4b0',f:3,fl:3.5,bay:3.8},[]]),
 // Menara TA One: round blue glass, dark rings near the street, yellow light at night
@@ -271,14 +270,14 @@ const LOOK=[
 [[2011],{mod:'louvre',col:'#c9ccca',f:0,fl:5,bay:5},[['sign','E','CAMPBELL',7,2.6,'#26282c']]],
 [[2010],{mod:'slat',col:'#a4a7a6',f:0,fl:5,bay:5},[]],
 // Kota Raya: sand-yellow stone with long shelves
-[[2017],{mod:'hb',col:'#d9b874',f:0,fl:5,bay:5},[['band',5,15,5,.8,.8,'#e6cb90'],['sign','W','Kota Laya',10.6,3,'#3a5a9a',.5,null,1.3]]],
+
 // Wisma Pahlawan: white bands on a cut-corner tower
 [[5221],{mod:'hb',col:'#efeee8',f:0,fl:3.9,bay:4},[['band',57,57,9,1.6,.6,'#f6f5f0']]],
 // Wisma Koperasi: a white tower with a blue glass corner. Haniffa: blue and white
 [[2592],{mod:'hb',col:'#edebe4',f:0,fl:3.8,bay:4},[['patch','S',.2,.8,8,34,{mod:'gg',col:'#3f7fc4',f:1},.9]]],
 [[2128],{mod:'hb',col:'#4f6fa8',f:0,fl:3.8,bay:4},[['sign','E','WANIFFA',20,3,'#ffffff']]],
 // Oriental Building: pale stone ribs in a curve. Lee Rubber: cream with narrow windows
-[[2199],{mod:'vb',col:'#555b60',f:8,fl:3.9,bay:4.4},[['band',21.5,21.5,9,1.6,.9,'#cfc8ba']]],
+
 // Jakel Mall: a white round wall with the name
 [[2126],{},[['skin',0,30,{mod:'plain',col:'#eceae4'},1],['band',10,26,8,.7,1.4,'#c9ccce'],['sign','S','JAKAL MALL',19,5,'#26282c',.5,null,1.9],['sign','W','JAKAL MALL',19,5,'#26282c',.5,null,1.9]]],
 ];
