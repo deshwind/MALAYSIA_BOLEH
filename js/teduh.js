@@ -4,7 +4,7 @@ const Teduh={W:1.3,Y:2.95,
 // every walkway in steps of about three metres; where a road crosses or a house stands there is no roof
 runs(){const R=[];for(const a of TEDUH){const P=dec(a),L=new Path(P),n=max(2,round(L.L/3)),q=[];for(let i=0;i<=n;i++){const s=L.at(L.L*i/n);q.push([s[0],s[1],s[2],s[3]])}R.push(q)}return R},
 before(){const Q=new Map(),k=(x,z)=>floor(x/4)+','+floor(z/4);for(const r of this.runs())for(let i=0;i<r.length-1;i++)for(const t of[0,.5]){const x=mix(r[i][0],r[i+1][0],t),z=mix(r[i][1],r[i+1][1],t);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const g=k(x+a*4,z+b*4);if(!Q.has(g))Q.set(g,[]);Q.get(g).push([x,z])}}
-const near=(x,z,d)=>(Q.get(k(x,z))||[]).some(p=>hypot(p[0]-x,p[1]-z)<d),d=City.d;this.cut=[d.trees.length,d.props.length];d.trees=d.trees.filter(t=>!near(t[0]/10,t[1]/10,2.1));d.props=d.props.filter(p=>p[0]==='stop'||!near(p[1]/10,p[2]/10,1.7));this.cut=[this.cut[0]-d.trees.length,this.cut[1]-d.props.length]},
+const near=(x,z,d)=>(Q.get(k(x,z))||[]).some(p=>hypot(p[0]-x,p[1]-z)<d),d=City.d;this.cut=[d.trees.length,d.props.length];d.trees=d.trees.filter(t=>!near(t[0]/10,t[1]/10,2.1));d.props=d.props.filter(p=>p[0]==='stop'||p[0]==='halt'||!near(p[1]/10,p[2]/10,1.7));this.cut=[this.cut[0]-d.trees.length,this.cut[1]-d.props.length]},
 ok(x,z){return!City.road(x,z)&&!City.at(x,z)&&!City.wet(x,z)},
 build(){const w=this.W,Y=this.Y,top='#8f979b',un='#efe7d6',ed='#3b4146',po='#2f3539';let m=0,n=0;for(const r of this.runs()){const k=r.length-1,on=[];for(let i=0;i<k;i++){const a=r[i],b=r[i+1],x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;on.push(this.ok(x,z)&&this.ok(a[0]+a[2]*.4,a[1]+a[3]*.4)&&this.ok(b[0]-b[2]*.4,b[1]-b[3]*.4))}
 for(let i=0;i<k;i++)if(on[i]&&!on[i-1]&&!on[i+1])on[i]=false;
